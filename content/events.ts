@@ -1,4 +1,4 @@
-import type { T } from '../lib/i18n.ts'
+import { dates, type T } from '../lib/i18n.ts'
 
 /* Calendar read on 24 Dec 2026 from the official Monster Energy events pages, supermotocross.com/schedule and
    supercrosslive.com/tickets. Press tables disagree on Denver (1 or 8 May); both official sites say 8 May. */
@@ -24,9 +24,10 @@ export type Event = {
   tz: string
   /** set only when the organiser has confirmed it */
   official?: 'cancelled' | 'rescheduled'
-  /** first time the series visits this city */
-  first?: boolean
-  final?: boolean
+  /** what sets this date apart from the other rounds */
+  note?: T
+  /** gets the wide black band in the calendar */
+  big?: boolean
   source: string
 }
 
@@ -40,17 +41,19 @@ const pbr = (city: string, state: string, venue: string, from: string, to: strin
   id: `pbr-${from}`, series: 'pbr', name: { es: name, en: name }, venue, city, state, from, to, tz, source: MON + 'pbr-unleash-the-beast-tour/',
 })
 
+const FIRST: Partial<Event> = { note: { es: 'Primera vez en esta ciudad', en: 'First time in this city' } }
+
 export const EVENTS: Event[] = [
   pbr('Chicago', 'Illinois', 'United Center', '2026-12-19', '2026-12-20', CT),
   pbr('Boston', 'Massachusetts', 'TD Garden', '2027-01-02', '2027-01-03', ET),
   pbr('New York', 'New York', 'Madison Square Garden', '2027-01-08', '2027-01-10', ET, 'Monster Energy Buck Off at the Garden'),
-  sx(1, 'Anaheim', 'California', 'Angel Stadium', '2027-01-09', PT),
+  sx(1, 'Anaheim', 'California', 'Angel Stadium', '2027-01-09', PT, undefined, { big: true, note: { es: 'Abre la temporada', en: 'Season opener' } }),
   pbr('Pittsburgh', 'Pennsylvania', 'PPG Paints Arena', '2027-01-15', '2027-01-16', ET),
   sx(2, 'San Diego', 'California', 'Snapdragon Stadium', '2027-01-16', PT),
   pbr('Tampa', 'Florida', 'Benchmark International Arena', '2027-01-22', '2027-01-23', ET),
   sx(3, 'Anaheim', 'California', 'Angel Stadium', '2027-01-23', PT, undefined, { name: { es: 'Anaheim 2', en: 'Anaheim 2' } }),
   pbr('Sacramento', 'California', 'Golden 1 Center', '2027-01-29', '2027-01-31', PT),
-  sx(4, 'San Antonio', 'Texas', 'Alamodome', '2027-01-30', CT, undefined, { first: true }),
+  sx(4, 'San Antonio', 'Texas', 'Alamodome', '2027-01-30', CT, undefined, FIRST),
   sx(5, 'Tampa', 'Florida', 'Raymond James Stadium', '2027-02-06', ET),
   sx(6, 'Glendale', 'Arizona', 'State Farm Stadium', '2027-02-13', MT),
   sx(7, 'Detroit', 'Michigan', 'Ford Field', '2027-02-20', 'America/Detroit', SMX),
@@ -59,17 +62,17 @@ export const EVENTS: Event[] = [
   sx(10, 'Indianapolis', 'Indiana', 'Lucas Oil Stadium', '2027-03-13', 'America/Indiana/Indianapolis', SMX),
   sx(11, 'Seattle', 'Washington', 'Lumen Field', '2027-03-20', PT, SMX),
   sx(12, 'Foxborough', 'Massachusetts', 'Gillette Stadium', '2027-04-03', ET, SMX),
-  sx(13, 'Baltimore', 'Maryland', 'M&T Bank Stadium', '2027-04-10', ET, SMX, { first: true }),
+  sx(13, 'Baltimore', 'Maryland', 'M&T Bank Stadium', '2027-04-10', ET, SMX, FIRST),
   sx(14, 'East Rutherford', 'New Jersey', 'MetLife Stadium', '2027-04-17', ET, SMX),
   sx(15, 'Pittsburgh', 'Pennsylvania', 'Acrisure Stadium', '2027-04-24', ET, SMX),
   sx(16, 'Denver', 'Colorado', 'Empower Field at Mile High', '2027-05-08', RM, SMX),
-  sx(17, 'Salt Lake City', 'Utah', 'Rice-Eccles Stadium', '2027-05-15', RM, SMX, { final: true }),
+  sx(17, 'Salt Lake City', 'Utah', 'Rice-Eccles Stadium', '2027-05-15', RM, SMX, { big: true, note: { es: 'Final de temporada', en: 'Season finale' } }),
 ]
 
 export type Status = 'soon' | 'live' | 'done' | 'cancelled' | 'rescheduled'
 
 /** Calendar day at the venue, as YYYY-MM-DD. */
-export const dayAt = (now: Date, tz: string) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now)
+export const dayAt = (now: Date, tz: string) => dates('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now)
 
 export function statusOf(e: Event, now: Date): Status {
   if (e.official) return e.official
@@ -77,12 +80,14 @@ export function statusOf(e: Event, now: Date): Status {
   return d < e.from ? 'soon' : d > e.to ? 'done' : 'live'
 }
 
+/** Whole days between today at the venue and the first day of the event. */
+export const daysTo = (e: Pick<Event, 'from' | 'tz'>, now: Date) => Math.round((Date.parse(e.from) - Date.parse(dayAt(now, e.tz))) / 86400000)
+
 /** UTC instant of local midnight at the venue on a given day. */
 export function localMidnight(day: string, tz: string) {
-  const utc = new Date(`${day}T00:00:00Z`)
-  const wall = new Date(utc.toLocaleString('en-US', { timeZone: tz }))
-  const ref = new Date(utc.toLocaleString('en-US', { timeZone: 'UTC' }))
-  return new Date(utc.getTime() + (ref.getTime() - wall.getTime()))
+  const utc = new Date(`${day}T00:00:00Z`), n = 'numeric' as const
+  const wall = (timeZone: string) => Date.parse(dates('en-US', { timeZone, year: n, month: n, day: n, hour: n, minute: n, second: n }).format(utc))
+  return new Date(+utc + wall('UTC') - wall(tz))
 }
 
 export function countdown(target: Date, now: Date) {

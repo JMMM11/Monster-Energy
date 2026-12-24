@@ -38,6 +38,7 @@ export async function mountCan(canvas: HTMLCanvasElement, opt: { label: string; 
   renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.outputColorSpace = SRGBColorSpace
   const scene = new Scene(), camera = new PerspectiveCamera(22, 1, 0.1, 40), can = new Group(), tex = new TextureLoader()
   let dead = false
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches // no sway and no glide: one frame per change
   const [label, drops] = await Promise.all([tex.loadAsync(opt.label), tex.loadAsync('/media/tex/drops.webp')])
   label.colorSpace = SRGBColorSpace; label.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy())
   drops.wrapS = drops.wrapT = RepeatWrapping; drops.repeat.set(3.4, 5)
@@ -66,17 +67,17 @@ export async function mountCan(canvas: HTMLCanvasElement, opt: { label: string; 
   function frame(now: number) {
     raf = 0
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now
-    const k = first ? 1 : 1 - Math.exp(-dt * 7) // same feel at 60 and 144 Hz
+    const k = first || calm ? 1 : 1 - Math.exp(-dt * 7) // same feel at 60 and 144 Hz
     first = false
     for (const n of ['yaw', 'up', 'dist', 'at', 'side'] as const) at[n] += (goal[n] - at[n]) * k
     const up = MathUtils.degToRad(at.up), half = Math.tan(MathUtils.degToRad(11)) * at.dist * camera.aspect
     // keep the whole can in frame on narrow screens
     const d = at.dist * Math.max(1, 0.62 / camera.aspect)
-    can.rotation.y = MathUtils.degToRad(at.yaw + Math.sin(now / 1700) * 1.6)
+    can.rotation.y = MathUtils.degToRad(at.yaw + (calm ? 0 : Math.sin(now / 1700) * 1.6))
     camera.position.set(0, at.at + Math.sin(up) * d, Math.cos(up) * d); camera.lookAt(0, at.at, 0)
     camera.position.x = -at.side * half * Math.min(1, camera.aspect)
     renderer.render(scene, camera)
-    if (seen && !dead) raf = requestAnimationFrame(frame)
+    if (seen && !dead && !calm) raf = requestAnimationFrame(frame)
   }
   const wake = () => { if (!raf && seen && !dead && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame) } }
   const io = new IntersectionObserver(([e]) => { seen = e!.isIntersecting; if (seen) wake(); else { cancelAnimationFrame(raf); raf = 0 } }), ro = new ResizeObserver(() => { size(); wake() })

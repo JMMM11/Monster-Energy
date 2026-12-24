@@ -1,0 +1,4 @@
+.clock { display: flex; gap: clamp(14px, 1.8vw, 30px); margin-top: 24px; }
+.clock span { font-size: .9rem; }
+.clock b { display: block; min-width: 2ch; font: 800 clamp(2.3rem, 3.6vw, 3.8rem)/1 var(--display); font-stretch: 66%; font-variant-numeric: tabular-nums; }
+.clock-over { margin-top: 24px; font: 800 2rem var(--display); font-stretch: 74%; }

@@ -5,32 +5,24 @@
 .foot-cry .rush { color: var(--monster-green); }
 .foot-cry .rush:last-child { grid-column: 1 / -1; margin-top: 1.1vw; }
 .foot-logo { grid-area: 1 / 2; align-self: end; justify-self: center; width: 25vw; margin-bottom: 1.6vw; }
-.foot-nav { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 44px; padding-top: clamp(56px, 7vw, 112px); }
-.foot-nav section { grid-column: span 3; }
-.foot-nav h2 { margin-bottom: 10px; font-size: 1.4rem; font-stretch: 76%; }
-.foot-nav li a { display: inline-flex; align-items: center; min-height: 36px; color: var(--text-secondary); transition: color var(--duration-fast) ease; }
-.foot-nav .foot-social { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 34px; padding-top: 30px; }
-.foot-social h2 { margin: 0; }
-.foot-social ul { display: flex; flex-wrap: wrap; gap: 0 30px; }
-.foot-social li a { position: relative; min-height: 44px; color: var(--text-primary); font-weight: 600; }
-.foot-social li a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 3px; background: var(--monster-green); transform: scaleX(0); transform-origin: 0 50%; transition: transform 220ms var(--ease-out); }
-.foot-social li a:focus-visible::after { transform: scaleX(1); }
-@media (hover: hover) and (pointer: fine) {
-  .foot-nav li a:hover { color: var(--monster-green); }
-  .foot-social li a:hover::after { transform: scaleX(1); }
-}
+.foot-bill { padding-top: clamp(40px, 5vw, 84px); font: 800 clamp(1.7rem, 3vw, 3.6rem)/1 var(--display); font-stretch: 62%; text-align: center; text-transform: uppercase; }
+.foot-bill ul { display: inline; }
+/* the label travels with its first name, so a line never ends on a label */
+.foot-bill li { display: inline-block; white-space: nowrap; }
+.foot-bill span { margin: 0 .35em 0 1em; color: var(--monster-green); font: 600 1rem/1 var(--text); text-transform: none; }
+.foot-bill a { display: inline-block; min-width: 44px; padding: max(.13em, (46px - 1em) / 2) .16em; color: var(--text-muted); transition: color var(--duration-fast) ease; }
+.foot-bill li:nth-child(odd) a { color: var(--text-primary); }
+@media (hover: hover) and (pointer: fine) { .foot-bill li a:hover { color: var(--monster-green); } }
 .foot-end { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding-block: 48px max(40px, env(safe-area-inset-bottom)); }
-.foot-end p { max-width: 78ch; color: var(--text-muted); font-size: .88rem; }
+.foot-end p { max-width: 78ch; color: var(--text-muted); font-size: .9rem; }
 .foot-up { display: inline-flex; align-items: center; gap: 14px; flex: none; min-height: 48px; font: 800 1.12rem var(--display); font-stretch: 78%; }
 .foot-up i:not(.arrow) { position: relative; width: 74px; height: 6px; background: var(--surface-tertiary); transform: skewX(-30deg); overflow: hidden; }
 .foot-up i:not(.arrow)::before { content: ""; position: absolute; inset: 0; background: var(--monster-green); transform-origin: 0 50%; animation: read linear both; animation-timeline: scroll(root); }
 @keyframes read { from { transform: scaleX(0); } }
 @media (hover: hover) and (pointer: fine) { .foot-up:hover .arrow { transform: rotate(-90deg) translateX(5px); } }
 
-@media (max-width: 1023px) { .foot-nav section { grid-column: span 6; } }
 @media (max-width: 639px) {
   .foot-top { grid-template-columns: minmax(0, 1fr); padding: 56px 12px 0; }
   .foot-logo { grid-area: 1 / 1; justify-self: start; width: 200px; margin: 0 0 28px 6px; }
-  .foot-nav li a { min-height: 44px; }
   .foot-end { flex-direction: column; align-items: flex-start; }
 }

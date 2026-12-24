@@ -21,7 +21,7 @@
 /* printed on the floor of the set, with the site's slant where it ends */
 .pd-copy { position: absolute; z-index: 3; left: 0; bottom: 0; width: calc(var(--x) * 100% - .44 * var(--cw)); padding: 44px calc(var(--cw) * .4) max(30px, 4.4vh) var(--edge); background: var(--product-secondary); clip-path: polygon(0 26px, calc(100% - 300px * var(--tan)) 0, 100% 100%, 0 100%); }
 .pd[data-layout="right"] .pd-copy { left: auto; right: 0; width: calc((1 - var(--x)) * 100% - .44 * var(--cw)); padding: 44px var(--edge) max(30px, 4.4vh) calc(var(--cw) * .4); clip-path: polygon(calc(300px * var(--tan)) 0, 100% 26px, 100% 100%, 0 100%); }
-.pd-taste { margin-bottom: 8px; font: 800 clamp(1.45rem, 2.1vw, 2.2rem)/1.04 var(--display); font-stretch: 74%; }
+.pd-taste { margin-bottom: 8px; font: 800 clamp(1.4rem, 2.1vw, 2.2rem)/1.04 var(--display); font-stretch: 74%; }
 .pd-copy > p:not(.pd-taste) { max-width: 54ch; color: var(--product-muted); line-height: 1.5; }
 .pd-do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; margin: 20px 0 0 5px; }
 .pd .cta { --bg: var(--product-primary); --fg: var(--product-on-primary); --over: var(--product-text); --over-fg: var(--product-background); }
@@ -50,15 +50,15 @@
 .pf-side { grid-column: 8 / -1; }
 .pf-scroll { overflow-x: auto; }
 .pf th, .pf td { padding: 12px 14px 12px 0; text-align: left; vertical-align: top; font-weight: 400; }
-.pf thead th { padding-top: 0; font: 800 1.35rem/1 var(--display); font-stretch: 76%; }
-.pf thead th span { display: block; margin-top: 6px; color: var(--text-muted); font: 400 .85rem/1.35 var(--text); }
+.pf thead th { padding-top: 0; font: 800 1.4rem/1 var(--display); font-stretch: 76%; }
+.pf thead th span { display: block; margin-top: 6px; color: var(--text-muted); font: 400 .9rem/1.35 var(--text); }
 .pf tbody tr:nth-child(odd) { background: linear-gradient(90deg, var(--surface-primary), var(--surface-primary)) no-repeat; }
 .pf tbody th, .pf tfoot th { padding-left: 14px; color: var(--text-secondary); }
 .pf tbody td { font-weight: 600; white-space: nowrap; }
 .pf tbody [data-sub] th { padding-left: 30px; }
 .pf .missing { font-weight: 400; }
-.pf tfoot { font-size: .88rem; }
-.pf h3 { margin: 40px 0 10px; font-size: 1.5rem; font-stretch: 78%; font-weight: 800; }
+.pf tfoot { font-size: .9rem; }
+.pf h3 { margin: 40px 0 10px; font-size: 1.4rem; font-stretch: 78%; font-weight: 800; }
 .pf-side > p { max-width: 62ch; color: var(--text-secondary); }
 .pf-warn { margin-top: 26px; padding: 18px 26px 18px 34px; background: var(--product-highlight); color: #0b0d08 !important; font-weight: 600; line-height: 1.45; clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%); }
 
@@ -69,7 +69,7 @@
 .pt h2 { font-size: var(--fs-h2); font-stretch: 84%; }
 .pt .lead { margin-top: 20px; color: var(--product-muted); }
 .pt dl { display: flex; flex-wrap: wrap; gap: 14px 44px; margin: 28px 0 18px; }
-.pt dt { color: var(--product-muted); font-size: .92rem; }
+.pt dt { color: var(--product-muted); font-size: .9rem; }
 .pt dd { margin: 0; font-weight: 600; }
 .turn { grid-column: 7 / -1; position: relative; isolation: isolate; height: clamp(560px, 62vw, 900px); }
 .turn canvas { position: absolute; inset: 0; width: 100%; height: calc(100% - clamp(120px, 11vw, 170px)); cursor: grab; touch-action: pan-y; opacity: 0; transition: opacity 400ms ease; }
@@ -88,18 +88,21 @@
 .turn-bar fieldset label:has(:focus-visible) { outline: 3px solid currentColor; }
 .turn-bar fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 
-.pr { padding-block: var(--space-10) var(--space-11); }
+.pr { padding-block: var(--space-10) var(--space-11); overflow: clip; }
 .pr-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: var(--space-6); }
 .pr-head h2 { font-size: var(--fs-h2); font-stretch: 78%; }
-.pr-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px var(--gap); }
+/* one shelf from edge to edge: four sets cut at the site's slant, each leaning on the next */
+.pr-shelf { --h: clamp(430px, 43vw, 760px); --lean: calc(var(--tan) * (var(--h) - 92px)); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 34px; margin-inline: calc(var(--lean) / -2); }
+.pr-shelf .pc { --x: .5; height: var(--h); margin-inline: calc(var(--lean) / -2 + 3px); }
+.pr-shelf .pc-txt { inset-inline: var(--lean); padding: 0; text-align: center; }
 
-@media (max-width: 860px), (orientation: portrait) {
+@media (max-width: 700px), (orientation: portrait) {
   .pd, .pd[data-layout] { --H: min(124vw, 62svh); --x: .5; --T: calc(var(--header) + 13.5vw); display: flex; flex-direction: column; height: auto; padding-top: calc(var(--header) + 10px); background: linear-gradient(var(--product-background) 0 calc(var(--T) + .7 * var(--H)), var(--product-secondary) calc(var(--T) + var(--H))); }
   .pd .world picture { mask: linear-gradient(transparent, #000 14% 90%, transparent); }
   .pd[data-layout] .pd-title { position: relative; inset: auto; width: auto; margin-inline: var(--gutter); rotate: none; }
   .pd[data-layout="center"] .rush { position: static; width: auto; }
   .pd-title .rush:last-child { margin-top: calc(.8 * var(--H)); }
-  .pd-title .rush:last-child, .pd[data-layout="center"] .rush:last-child { position: relative; z-index: 3; }
+  .pd-title .rush:last-child, .pd[data-layout="center"] .rush:last-child { position: relative; inset: auto; z-index: 3; }
   .pd[data-layout] .pd-copy { position: static; width: auto; padding: 20px var(--gutter) 10px; background: none; clip-path: none; }
   .pd[data-layout] .pd-pager { position: static; display: flex; justify-content: space-between; padding: 12px var(--gutter) 26px; background: none; clip-path: none; }
   .pd-pager a > span:nth-child(2) { width: auto; max-width: 9ch; }
@@ -111,5 +114,6 @@
   .turn { height: min(170vw, 88svh); }
   .turn canvas { height: calc(100% - 180px); }
   .turn-bar { bottom: 62px; }
-  .pr-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; }
+  .pr-shelf { --h: 92vw; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pr-shelf .pc-txt { padding-inline: 8px; }
 }

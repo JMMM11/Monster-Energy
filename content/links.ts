@@ -4,6 +4,7 @@ export const OFFICIAL = {
   buy: US + 'where-to-buy/', faq: ES + 'faqs/', contact: ES + 'contact-us/', privacy: US + 'privacy-policy/', cookies: US + 'cookie-policy/',
   terms: US + 'terms-of-use/', about: US + 'about-us/', news: US + 'news/', events: US + 'events/', roster: US + 'roster/',
   sustainability: US + 'sustainability/', info: US + 'energy-drink-info/', army: 'https://www.monsterarmy.com/',
+  history: 'https://en.wikipedia.org/wiki/Monster_Beverage', brand: 'https://en.wikipedia.org/wiki/Monster_Energy',
 } as const
 export const SOCIAL = [
   ['Instagram', 'https://www.instagram.com/monsterenergy/'], ['YouTube', 'https://www.youtube.com/monsterenergy'], ['TikTok', 'https://www.tiktok.com/@monsterenergy'],

@@ -74,7 +74,7 @@ export default async function Drink({ params }: PageProps<'/[lang]/bebidas/[slug
 
       <section className="pr" aria-labelledby="pr-h">
         <div className="wrap pr-head"><h2 id="pr-h">{more.every(o => o.family === p.family) ? t('Su familia', 'Its family') : t('Se le parecen', 'Close relatives')}</h2><Link className="act" href={href(lang, 'bebidas')}>{t('Todo el catálogo', 'The full range')}</Link></div>
-        <ul className="wrap pr-list">{more.map(o => <li key={o.slug}><Card lang={lang} p={o} level="h3" /></li>)}</ul>
+        <ul className="pr-shelf">{more.map(o => <li key={o.slug}><Card lang={lang} p={o} open level="h3" /></li>)}</ul>
       </section>
       <script {...jsonLd({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[t('Bebidas', 'Drinks'), href(lang, 'bebidas')], [p.name, href(lang, 'bebidas', slug)]].map(([name, path], k) => ({ '@type': 'ListItem', position: k + 1, name, item: url(path!) })) })} />
     </main>

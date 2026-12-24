@@ -20,12 +20,12 @@
 @keyframes can-in { from { transform: translateX(calc(var(--dir) * 62vw)) rotate(calc(var(--dir) * 16deg)); } }
 @keyframes can-out { to { transform: translateX(calc(var(--dir) * -72vw)) rotate(calc(var(--dir) * -20deg)); visibility: hidden; } }
 .pk-taste { grid-area: d; align-self: start; margin-top: 5vh; color: var(--product-muted); line-height: 1.5; }
-.pk-taste b { display: block; margin-bottom: 10px; color: var(--product-text); font: 800 clamp(1.5rem, 2.1vw, 2.2rem)/1.02 var(--display); font-stretch: 74%; }
+.pk-taste b { display: block; margin-bottom: 10px; color: var(--product-text); font: 800 clamp(1.4rem, 2.1vw, 2.2rem)/1.02 var(--display); font-stretch: 74%; }
 .pk-facts { grid-area: f; align-self: end; margin-bottom: 7vh; }
 .pk-facts dl { display: flex; gap: clamp(24px, 3vw, 48px); }
-.pk-facts dt { font-size: .95rem; color: var(--product-muted); }
-.pk-facts dd { margin: 0; font: 800 clamp(2.2rem, 3.6vw, 3.8rem)/1 var(--display); font-stretch: 70%; font-variant-numeric: tabular-nums; }
-.pk-facts > p { margin-top: 8px; color: var(--product-muted); font-size: .92rem; }
+.pk-facts dt { font-size: .9rem; color: var(--product-muted); }
+.pk-facts dd { margin: 0; font: 800 clamp(2.3rem, 3.6vw, 3.8rem)/1 var(--display); font-stretch: 70%; font-variant-numeric: tabular-nums; }
+.pk-facts > p { margin-top: 8px; color: var(--product-muted); font-size: .9rem; }
 .pk-do { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; margin-top: 22px; }
 .pk-do .cta { --bg: var(--product-primary); --fg: var(--product-on-primary); --over: var(--product-text); --over-fg: var(--product-background); margin-left: 5px; }
 
@@ -40,7 +40,7 @@
 .pk-rail label:has(:focus-visible) { outline: 3px solid var(--product-text); outline-offset: 6px; }
 @media (hover: hover) and (pointer: fine) { .pk-rail label:hover img { transform: scale(1.12); opacity: 1; } .pk-rail label:has(:checked):hover img { transform: scale(1.22); } }
 
-@media (max-width: 860px) {
+@media (max-width: 860px) and (orientation: portrait), (max-width: 700px) {
   .picker { --can: min(56svh, 118vw); min-height: 0; }
   .pk-head { flex-direction: column; gap: 4px; }
   .pk-head h2 { font-size: clamp(2.4rem, 10.6vw, 4rem); }

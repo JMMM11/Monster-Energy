@@ -7,11 +7,11 @@
 .pc .stand img { transform-origin: 50% 90%; transition: transform 420ms var(--ease-out); }
 .pc[data-open] .pc-set, .pc[data-wide] .pc-set { clip-path: polygon(var(--S) 0, 100% 0, calc(100% - var(--S)) 100%, 0 100%); }
 .pc-txt { position: absolute; left: 0; right: 0; bottom: 0; height: 80px; padding-right: 8px; }
-.pc-txt :is(h2, h3) { font-size: clamp(1.35rem, 1.85vw, 1.95rem); font-weight: 800; font-stretch: 74%; line-height: 1; letter-spacing: 0; text-wrap: pretty; }
+.pc-txt :is(h2, h3) { font-size: clamp(1.4rem, 1.85vw, 1.95rem); font-weight: 800; font-stretch: 74%; line-height: 1; letter-spacing: 0; text-wrap: pretty; }
 .pc-txt a::after { content: ""; position: absolute; inset: calc(-1 * (100cqh - 80px)) 0 0; z-index: 3; }
 .pc-txt a:focus-visible { outline: none; }
 .pc:has(.pc-txt a:focus-visible) { outline: 3px solid var(--monster-green-bright); outline-offset: 4px; }
-.pc-txt p { margin-top: 6px; color: var(--text-secondary); font-size: .92rem; line-height: 1.35; }
+.pc-txt p { margin-top: 6px; color: var(--text-secondary); font-size: .9rem; line-height: 1.35; }
 
 /* two columns: the set is always up and the name is printed on it, over a wash of the wall's own colour */
 .pc[data-wide] { --x: .7; --H: 100cqh; }
@@ -36,5 +36,5 @@
   .pc { height: 74vw; --H: calc(100cqh - 84px); }
   .pc[data-wide] { height: 80vw; --x: .7; --H: 100cqh; }
   .pc:not([data-wide]) .pc-txt { height: 74px; }
-  .pc .pc-txt p { font-size: .86rem; }
+  .pc .pc-txt p { font-size: .9rem; }
 }

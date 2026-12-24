@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
-import { Suspense } from 'react'
-import { Catalogue, Wall } from '@/components/product/Catalogue'
+import { Catalogue } from '@/components/product/Catalogue'
 import { Rush } from '@/components/ui/atoms'
 import { PRODUCTS } from '@/content/products'
 import { isLang, tx } from '@/lib/i18n'
@@ -32,7 +31,7 @@ export default async function Drinks({ params }: PageProps<'/[lang]/bebidas'>) {
       <div className="cat-lead wrap">
         <p className="lead">{t('Diecinueve latas de los catálogos de España y Estados Unidos. Cada una trae la cafeína y los azúcares que publica la marca, con enlace a la página de donde salen.', 'Nineteen cans from the Spanish and US ranges. Each one comes with the caffeine and sugar the brand publishes, linked to the page they were read on.')}</p>
       </div>
-      <Suspense fallback={<Wall lang={lang} list={PRODUCTS} />}><Catalogue lang={lang} /></Suspense>
+      <Catalogue lang={lang} />
     </main>
   )
 }

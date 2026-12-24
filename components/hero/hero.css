@@ -12,20 +12,22 @@
   position: relative; width: 100%; height: 100svh; min-height: 340px; overflow: hidden; isolation: isolate;
   background: #000; touch-action: pan-y;
 }
-.slide { position: absolute; inset: 0; background: linear-gradient(var(--top) 0 30%, var(--stage) 60%); color: var(--ink); visibility: hidden; }
+.slide { --back: linear-gradient(var(--top) 0 30%, var(--stage) 60%); position: absolute; inset: 0; background: var(--back); color: var(--ink); visibility: hidden; }
 .slide.is-on { visibility: visible; }
 
 .art { position: absolute; left: var(--ox); top: var(--oy); width: calc(1440 * var(--u)); height: calc(900 * var(--u)); overflow: hidden; }
 .art::after {
   --mx: clamp(0px, var(--ox) * 100, 100.8 * var(--u));
   --my: clamp(0px, var(--oy) * 100, 54 * var(--u));
-  --half: color-mix(in srgb, var(--stage) 55%, transparent);
+  --half: rgb(0 0 0 / .55);
   content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
-  background:
-    linear-gradient(90deg, var(--stage), var(--half) calc(var(--mx) * .4), transparent var(--mx)),
-    linear-gradient(270deg, var(--stage), var(--half) calc(var(--mx) * .4), transparent var(--mx)),
-    linear-gradient(180deg, var(--top), color-mix(in srgb, var(--top) 55%, transparent) calc(var(--my) * .4), transparent var(--my)),
-    linear-gradient(0deg, var(--stage), var(--half) calc(var(--mb) * .4), transparent var(--mb));
+  /* the slide's own backdrop, in register with it, so the picture dissolves into it at any height */
+  background: var(--back) 0 calc(-1 * var(--oy)) / 100% 100cqh no-repeat var(--stage);
+  mask:
+    linear-gradient(90deg, #000, var(--half) calc(var(--mx) * .4), transparent var(--mx)),
+    linear-gradient(270deg, #000, var(--half) calc(var(--mx) * .4), transparent var(--mx)),
+    linear-gradient(180deg, #000, var(--half) calc(var(--my) * .4), transparent var(--my)),
+    linear-gradient(0deg, #000, var(--half) calc(var(--mb) * .4), transparent var(--mb));
 }
 .mv { position: relative; z-index: 1; width: 100%; height: 100%; }
 .mv.ghost { position: absolute; inset: 0; }
@@ -43,7 +45,7 @@
 
 .copy { position: absolute; z-index: 4; left: calc(var(--ox) + 320 * var(--u)); top: calc(var(--oy) + 499 * var(--u)); width: calc(801 * var(--u)); display: flex; flex-direction: column; align-items: center; text-align: center; }
 .copy.ghost, .mv.ghost { pointer-events: none; will-change: transform, opacity; }
-.copy .pill { display: flex; align-items: center; height: calc(43 * var(--u)); padding: 0 calc(19 * var(--u)) 0 calc(20.5 * var(--u)); border: max(1.4px, 1.6 * var(--u)) solid var(--pill); border-radius: 999px; color: var(--pill); font: 760 max(12px, 15.4 * var(--u)) / 1 var(--display); font-stretch: 115%; letter-spacing: .13em; text-transform: uppercase; }
+.copy .pill { display: flex; align-items: center; height: calc(43 * var(--u)); padding: 0 calc(19 * var(--u)) 0 calc(20.5 * var(--u)); border: max(1.4px, 1.6 * var(--u)) solid var(--pill); border-radius: 999px; background: color-mix(in srgb, var(--stage) 55%, transparent); color: var(--pill); font: 760 max(12px, 15.4 * var(--u)) / 1 var(--display); font-stretch: 115%; letter-spacing: .13em; text-transform: uppercase; }
 .copy h1, .copy h2 { margin-top: calc(12 * var(--u)); font: 900 calc(83 * var(--u)) / calc(71 * var(--u)) var(--display); font-stretch: 112%; letter-spacing: -.005em; text-transform: uppercase; white-space: nowrap; }
 .copy h1 span, .copy h2 span, .copy p span { display: block; }
 .copy p { margin-top: calc(8 * var(--u)); color: var(--muted); font-size: max(14.5px, 16 * var(--u)); line-height: 1.5; }
@@ -66,7 +68,7 @@
 
 .hero .rail { position: absolute; z-index: 5; left: 50%; top: calc(var(--oy) + 843 * var(--u)); transform: translateX(-50%); display: flex; align-items: center; gap: max(6px, 8 * var(--u)); color: var(--navInk); transition: color 450ms ease; }
 .hero .rail [role="tab"] { position: relative; width: calc(46 * var(--u)); min-width: 30px; height: max(3px, 4 * var(--u)); background: currentColor; opacity: .32; transition: opacity 450ms ease; }
-.hero .rail [role="tab"]::after { content: ""; position: absolute; inset: -20px -4px; }
+.hero .rail [role="tab"]::after { content: ""; position: absolute; inset: -21px -3.5px; }
 .hero .rail [role="tab"][aria-selected="true"] { opacity: 1; }
 .hero .rail .hold { position: absolute; left: 100%; margin-left: 4px; display: grid; place-items: center; width: 44px; height: 44px; font-size: 11px; }
 .hero :is(.side, .rail button):focus-visible { outline-color: var(--navInk); }
@@ -102,7 +104,7 @@
 /* a phone on its side has no height for the stacked frame: can on the left, words on the right */
 @media (max-height: 520px) and (orientation: landscape) {
   .hero { --u: calc((100cqh - 60px) / 440); --ox: calc(27cqw - 728 * var(--u)); --oy: calc(58px - 84 * var(--u)); --mb: calc(120 * var(--u)); }
-  .art::after { --mx: calc(300 * var(--u)); background: linear-gradient(270deg, var(--stage), var(--half) calc(var(--mx) * .4), transparent var(--mx)), linear-gradient(0deg, var(--stage), transparent var(--mb)); }
+  .art::after { --x: calc(50cqw - var(--ox)); mask: linear-gradient(90deg, transparent calc(var(--x) - 70px), #000 var(--x)), linear-gradient(0deg, #000, transparent var(--mb)); }
   .copy { left: 50%; right: 64px; width: auto; top: 58px; bottom: 34px; justify-content: center; align-items: flex-start; text-align: left; }
   .copy .pill { height: 28px; padding: 0 12px; font-size: 11.5px; }
   .copy h1, .copy h2 { margin-top: 10px; font-size: min(12cqh, 5.4cqw); line-height: .88; }
@@ -111,6 +113,6 @@
   .copy .row { margin-top: 12px; gap: 10px; }
   .copy .btn { height: 44px; padding: 0 18px; font-size: 14px; }
   .hero .side { top: 46%; }
-  .hero .rail { top: auto; bottom: 14px; }
+  .hero .rail { top: auto; bottom: 27px; }
 }
 @media (prefers-reduced-motion: reduce) { .js .mv .vid.boot { opacity: 0; } }

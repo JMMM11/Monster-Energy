@@ -14,6 +14,7 @@ export function Footer({ lang }: { lang: Lang }) {
     { title: t('Deportes', 'Sports'), links: SPORTS.map(s => ({ name: s.name[lang], to: href(lang, 'deportes', s.slug) })) },
     { title: t('El mundo Monster', 'The Monster world'), links: [{ name: t('Atletas', 'Athletes'), to: href(lang, 'atletas') }, { name: t('Eventos', 'Events'), to: href(lang, 'eventos') }, { name: t('Noticias', 'News'), to: href(lang, 'noticias') }, { name: 'Monster World', to: href(lang, 'monster-world') }, { name: 'Monster Army', to: OFFICIAL.army, out: true }] },
     { title: t('Ayuda', 'Help'), links: [{ name: t('Preguntas frecuentes', 'FAQ'), to: href(lang, 'faq') }, { name: t('Contacto', 'Contact'), to: href(lang, 'contacto') }, { name: t('Información legal', 'Legal'), to: href(lang, 'legal') }, { name: t('Créditos', 'Credits'), to: href(lang, 'creditos') }] },
+    { title: t('Perfiles oficiales', 'Official profiles'), links: SOCIAL.map(([name, to]) => ({ name, to, out: true })) },
   ]
   return (
     <footer className="foot">
@@ -21,17 +22,13 @@ export function Footer({ lang }: { lang: Lang }) {
         <p className="foot-cry"><Rush text="Unleash" from={75} /><Rush text="The Beast" from={62} /></p>
         <Link className="foot-logo" href={href(lang)} aria-label={t('Monster Energy, inicio', 'Monster Energy, home')}><Image src="/media/brand/monster-energy.webp" alt="" width={881} height={400} sizes="(max-width: 700px) 70vw, 36vw" quality={85} /></Link>
       </div>
-      <nav className="foot-nav wrap" aria-label={t('Pie de página', 'Footer')}>
+      {/* the credits at the foot of a film poster: small labels, tall narrow names, all in one block */}
+      <nav className="foot-bill wrap" aria-label={t('Pie de página', 'Footer')}>
         {groups.map(g => (
-          <section key={g.title}>
-            <h2>{g.title}</h2>
-            <ul>{g.links.map(l => <li key={l.name}>{l.out ? <a href={l.to} target="_blank" rel="noreferrer">{l.name}</a> : <Link href={l.to}>{l.name}</Link>}</li>)}</ul>
-          </section>
+          <ul key={g.title} aria-label={g.title}>
+            {g.links.map((l, i) => <li key={l.name}>{i === 0 && <span aria-hidden="true">{g.title}</span>}{l.out ? <a href={l.to} target="_blank" rel="noreferrer">{l.name}</a> : <Link href={l.to}>{l.name}</Link>}</li>)}
+          </ul>
         ))}
-        <section className="foot-social">
-          <h2>{t('Perfiles oficiales', 'Official profiles')}</h2>
-          <ul>{SOCIAL.map(([n, u]) => <li key={n}><a href={u} target="_blank" rel="noreferrer me">{n}</a></li>)}</ul>
-        </section>
       </nav>
       <div className="foot-end wrap">
         <p>

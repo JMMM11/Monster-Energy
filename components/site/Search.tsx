@@ -23,7 +23,9 @@ export function Search({ lang, open, onClose }: { lang: Lang; open: boolean; onC
   }, [open, lang, tries])
 
   const words = plain(q).split(/\s+/).filter(Boolean)
-  const found = Array.isArray(hits) && words.length ? hits.filter(h => { const s = plain(`${h.name} ${h.note} ${h.also} ${h.kind}`); return words.every(w => s.includes(w)) }) : []
+  const has = (s: string) => { const p = plain(s); return words.every(w => p.includes(w)) }
+  // what is called that comes before what only mentions it
+  const found = Array.isArray(hits) && words.length ? hits.filter(h => has(`${h.name} ${h.note} ${h.also} ${h.kind}`)).sort((a, b) => Number(has(b.name)) - Number(has(a.name))) : []
   const kinds = [...new Set(found.map(h => h.kind))]
   const chips = ['Mango Loco', 'Supercross', 'Lando Norris', t('Sin azúcares', 'Zero sugar')]
 
@@ -31,12 +33,12 @@ export function Search({ lang, open, onClose }: { lang: Lang; open: boolean; onC
     <Sheet open={open} onClose={onClose} label={t('Buscar en la web', 'Search the site')} close={t('Cerrar el buscador', 'Close search')} side="top">
       <form className="find wrap" role="search" onSubmit={e => { e.preventDefault(); if (found[0]) { onClose(); router.push(found[0].url) } }}>
         <label className="vh" htmlFor="find-q">{t('Qué buscas', 'What are you looking for')}</label>
-        <input id="find-q" type="search" autoComplete="off" enterKeyHint="search" placeholder={t('Lata, deporte, atleta, ciudad', 'Can, sport, athlete, city')} value={q} onChange={e => setQ(e.target.value)} />
+        <input id="find-q" type="search" autoComplete="off" enterKeyHint="search" placeholder={t('Lata, atleta, ciudad', 'Can, athlete, city')} value={q} onChange={e => setQ(e.target.value)} />
         <div className="find-out" aria-live="polite">
           {hits === 'error' ? (
             <p className="find-note">{t('No se ha podido cargar el buscador.', 'The search could not load.')} <button type="button" className="link" onClick={() => { setHits(null); setTries(tries + 1) }}>{t('Reintentar', 'Try again')}</button></p>
           ) : !words.length ? (
-            <p className="find-note">{t('Prueba con', 'Try')} {chips.map((c, i) => <button key={c} type="button" className="link" onClick={() => setQ(i === 3 ? 'ultra' : c)}>{c}</button>)}</p>
+            <p className="find-note find-try">{t('Prueba con', 'Try')} {chips.map((c, i) => <button key={c} type="button" className="link" onClick={() => setQ(i === 3 ? 'ultra' : c)}>{c}</button>)}</p>
           ) : hits === null ? (
             <p className="find-note">{t('Cargando', 'Loading')}</p>
           ) : !found.length ? (

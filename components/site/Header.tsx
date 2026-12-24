@@ -66,7 +66,7 @@ export function Header({ lang, data }: { lang: Lang; data: NavData }) {
           </ul>
         </nav>
         <div className="tools" onPointerEnter={e => hover(e, null, 60)}>
-          <Link className="lang" href={href(other, here, segments[1])} hrefLang={other} lang={other} aria-label={other === 'en' ? 'Read this page in English' : 'Leer esta página en español'}>{other.toUpperCase()}</Link>
+          <Link className="lang" href={href(other, here, segments[1])} hrefLang={other} lang={other} aria-label={other === 'en' ? 'EN, read this page in English' : 'ES, leer esta página en español'}>{other.toUpperCase()}</Link>
           <button type="button" className="tool" aria-label={t('Buscar', 'Search')} aria-haspopup="dialog" onClick={() => { close(); setSheet('search') }}><Icon i="search" /></button>
           <CartPill lang={lang} onClick={() => { close(); setSheet('cart') }} />
           <button type="button" className="tool burger" aria-label={t('Abrir el menú', 'Open the menu')} aria-haspopup="dialog" onClick={() => { close(); setSheet('menu') }}><Icon i="menu" /></button>

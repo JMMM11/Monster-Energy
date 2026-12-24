@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import { notFound } from 'next/navigation'
+import { Activity } from 'react'
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
 import { Motion } from '@/components/site/Motion'
@@ -9,8 +10,8 @@ import { navData } from '@/lib/nav'
 import 'lenis/dist/lenis.css'
 import '../globals.css'
 
-const archivo = localFont({ src: '../fonts/archivo.woff2', variable: '--font-archivo', weight: '100 900', declarations: [{ prop: 'font-stretch', value: '62% 125%' }], display: 'swap', adjustFontFallback: 'Arial' })
-const inter = localFont({ src: '../fonts/inter.woff2', variable: '--font-inter', weight: '100 900', display: 'swap', adjustFontFallback: 'Arial' })
+const archivo = localFont({ src: '../fonts/archivo.woff2', variable: '--font-archivo', weight: '600 900', declarations: [{ prop: 'font-stretch', value: '62% 125%' }], display: 'swap', adjustFontFallback: 'Arial' })
+const inter = localFont({ src: '../fonts/inter.woff2', variable: '--font-inter', weight: '400 700', display: 'swap', adjustFontFallback: 'Arial' })
 
 export const generateStaticParams = () => LANGS.map(lang => ({ lang }))
 export const viewport: Viewport = { themeColor: '#050604', viewportFit: 'cover' }
@@ -41,7 +42,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
         <a className="skip" href="#main">{tx(lang)('Saltar al contenido', 'Skip to content')}</a>
         <Header lang={lang} data={navData(lang)} />
         {children}
-        <Footer lang={lang} />
+        <Activity><Footer lang={lang} /></Activity>
         <Motion />
       </body>
     </html>

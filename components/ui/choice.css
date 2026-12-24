@@ -1,0 +1,16 @@
+/* a filter of one choice, set as big words */
+.choice { --on: var(--text-primary); --off: var(--text-secondary); --mute: var(--text-muted); position: relative; display: flex; flex-wrap: wrap; gap: 4px clamp(18px, 2.4vw, 38px); }
+.choice label { position: relative; display: inline-flex; align-items: baseline; gap: 8px; min-height: 52px; font: 800 clamp(1.4rem, 2.15vw, 2.3rem)/52px var(--display); font-stretch: 70%; color: var(--off); cursor: pointer; transition: color var(--duration-fast) ease; }
+.choice label span { color: var(--mute); font: 500 .9rem var(--text); font-variant-numeric: tabular-nums; }
+.choice label::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 5px; background: var(--monster-green); transform: skewX(-30deg) scaleX(0); transform-origin: 0 50%; transition: transform 220ms var(--ease-out); }
+.choice label:has(:checked) { color: var(--on); }
+.choice label:has(:checked)::after { transform: skewX(-30deg) scaleX(1); }
+.choice label[data-off]:not(:has(:checked)) { opacity: .45; }
+.choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choice label:has(:focus-visible) { outline: 3px solid var(--monster-green-bright); outline-offset: 2px; }
+.paper .choice { --on: var(--paper-ink); --off: var(--paper-muted); --mute: var(--paper-muted); }
+@media (hover: hover) and (pointer: fine) { .choice label:hover { color: var(--on); } }
+@media (max-width: 860px) and (orientation: portrait), (max-width: 700px) {
+  .choice { flex-wrap: nowrap; gap: 24px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; }
+  .choice label { flex: none; }
+}

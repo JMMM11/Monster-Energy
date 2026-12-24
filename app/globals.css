@@ -16,6 +16,10 @@
   --border-subtle: rgb(255 255 255 / .1);
   --border-strong: rgb(255 255 255 / .22);
   --glow-primary: rgb(149 214 0 / .2);
+  /* the sky in the rider photograph, so the cut-out has no edge */
+  --sky: #4168a8;
+  --sky-low: #466dad;
+  --juice: #ff8b1f;
   --paper: #dfe0d6;
   --paper-ink: #14160f;
   --paper-muted: #494d3f;
@@ -67,7 +71,7 @@
   --fs-h2: clamp(2.5rem, 5vw, 5.5rem);
   --fs-h3: clamp(1.5rem, 3vw, 3rem);
   --fs-body: clamp(1rem, 1.1vw, 1.2rem);
-  --fs-small: clamp(.875rem, .92vw, 1rem);
+  --fs-small: .9rem;
 
   --z-content: 5;
   --z-nav: 60;
@@ -113,9 +117,11 @@ p { text-wrap: pretty; }
 :focus-visible { outline: 3px solid var(--monster-green-bright); outline-offset: 3px; }
 ::selection { background: var(--monster-green); color: #0b0d08; }
 [hidden] { display: none !important; }
+/* controls that do nothing until the scripts run */
+html:not(.js) [data-js] { display: none; }
 html:has(dialog[open]) { overflow: hidden; }
 
-.vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); font: 400 1rem/1 var(--text); white-space: nowrap; }
 .skip { position: fixed; left: 12px; top: 12px; z-index: 100; padding: 12px 18px; background: var(--monster-green); color: #0b0d08; font-weight: 600; transform: translateY(-200%); }
 .skip:focus { transform: none; }
 
@@ -127,31 +133,42 @@ html:has(dialog[open]) { overflow: hidden; }
 /* Archivo cuts used across the site */
 .wide { font-family: var(--display); font-weight: 900; font-stretch: 112%; text-transform: uppercase; letter-spacing: -.01em; line-height: .88; }
 .cond { font-family: var(--display); font-weight: 800; font-stretch: 66%; letter-spacing: 0; line-height: 1; }
-.lead { font-size: clamp(1.1rem, 1.45vw, 1.5rem); line-height: 1.45; max-width: 46ch; text-wrap: pretty; }
+.lead { font-size: clamp(1.12rem, 1.45vw, 1.5rem); line-height: 1.45; max-width: 46ch; text-wrap: pretty; }
 .prose { max-width: 64ch; }
 .prose > * + * { margin-top: 1.1em; }
 .outline { color: transparent; -webkit-text-stroke: 1px var(--border-strong); }
 .missing { color: var(--text-muted); font-size: var(--fs-small); }
 /* a picture nobody has supplied yet: the box says what belongs in it */
 .slot { display: grid; place-items: center; padding: 24px; background: repeating-linear-gradient(-80deg, var(--surface-secondary) 0 26px, var(--surface-primary) 26px 52px); color: var(--text-secondary); text-align: center; }
-.slot p { max-width: 26ch; padding: 10px 14px; background: var(--black-secondary); font-size: .95rem; line-height: 1.4; }
-.status { display: inline-block; padding: 5px 16px 5px 14px; background: var(--surface-tertiary); color: var(--text-primary); font-size: .88rem; font-weight: 600; line-height: 1.3; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+.slot p { max-width: 26ch; padding: 10px 14px; background: var(--black-secondary); font-size: .9rem; line-height: 1.4; }
+.status { display: inline-block; padding: 5px 16px 5px 14px; background: var(--surface-tertiary); color: var(--text-primary); font-size: .9rem; font-weight: 600; line-height: 1.3; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
 .status[data-s="soon"] { background: var(--monster-green); color: #0b0d08; }
 .status[data-s="live"] { background: #ff4a2e; color: #0b0d08; }
 .status[data-s="cancelled"] { text-decoration: line-through; }
 
+/* Far from the screen, the browser skips layout and paint. Only where the height is known or nothing below can be the way back:
+   a wrong guess above a link would return the reader to the wrong place. The clip margin leaves room for what sticks out. */
+.pc, .ev-months > section, .mag, .alu, .army, .foot { content-visibility: auto; }
+.pc, .ev-months > section { overflow-clip-margin: 100px; }
+.ev-months > section { contain-intrinsic-block-size: auto calc(var(--n) * max(116px, 8.6vw) + 50px); }
+.mag, .alu, .army { contain-intrinsic-block-size: auto 1300px; }
+.foot { contain-intrinsic-block-size: auto max(900px, 76vw); }
+@media (max-width: 860px) and (orientation: portrait), (max-width: 700px) {
+  .ev-months > section { contain-intrinsic-block-size: auto calc(var(--n) * 184px + 50px); }
+  .foot { contain-intrinsic-block-size: auto 1500px; }
+}
+
 /* Headline that fills its box: --em is the width of the line in em, computed from the font (lib/type.ts) */
 .rush { display: block; container-type: inline-size; font-family: var(--display); font-weight: 900; text-transform: uppercase; white-space: nowrap; }
-.rush > span:not(.vh) { display: block; font-size: min(100cqi / var(--em), var(--max, 60rem)); line-height: .74; letter-spacing: -.012em; padding-block: .02em; }
-.rush b { font-weight: inherit; display: inline-block; }
-.rush .sp { margin-right: .08em; }
+.rush > span:not(.vh) { display: block; font-size: min(100cqi / var(--em), var(--max, 60rem)); line-height: .74; letter-spacing: var(--track); word-spacing: .08em; font-kerning: none; padding-block: .02em; }
+.rush b { font-weight: inherit; }
 
 /* Links inside text */
 .link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color var(--duration-fast) ease; }
 @media (hover: hover) and (pointer: fine) { .link:hover { text-decoration-color: currentColor; } }
 
 /* Industrial button: slanted plate, a second plate sweeps over it */
-.cta { --bg: var(--monster-green); --fg: #0b0d08; --over: #0b0d08; --over-fg: var(--monster-green); position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 58px; padding: 0 34px; color: var(--fg); font: 800 1.16rem/1 var(--display); font-stretch: 78%; text-align: center; transition: transform var(--duration-fast) var(--ease-out), color var(--duration-base) var(--ease-out); }
+.cta { --bg: var(--monster-green); --fg: #0b0d08; --over: #0b0d08; --over-fg: var(--monster-green); position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 58px; padding: 0 34px; color: var(--fg); font: 800 1.12rem/1 var(--display); font-stretch: 78%; text-align: center; transition: transform var(--duration-fast) var(--ease-out), color var(--duration-base) var(--ease-out); }
 .cta::before, .cta::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bg); transform: skewX(calc(-1 * var(--slant))); }
 .cta::after { background: var(--over); clip-path: inset(0 100% 0 0); transition: clip-path var(--duration-base) var(--ease-out); }
 .cta:active { transform: scale(.97); }
@@ -208,8 +225,19 @@ html:has(dialog[open]) { overflow: hidden; }
   .js [data-in="lines"][data-seen] > * { clip-path: inset(-10% -4% -14% -4%); translate: 0 0; transition: clip-path var(--duration-slow) var(--ease-out), translate var(--duration-slow) var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
 }
 
+/* printed paper: used by every section that carries a calendar or small print */
+.paper { position: relative; z-index: 4; background: var(--paper) url(/media/tex/paper.webp); color: var(--paper-ink); }
+.paper::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 92px; background: url(/media/tex/tear.webp) 50% 100% / max(1700px, 100%) 100% no-repeat; pointer-events: none; }
+.paper :focus-visible { outline-color: var(--paper-ink); }
+
 /* Shared can morphs between the catalogue and its page */
 ::view-transition-group(.can) { animation-duration: 520ms; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+/* filtered lists: what stays slides to its new place */
+::view-transition-group(.card) { animation-duration: 460ms; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+::view-transition-new(.card-in) { animation: card-in 340ms cubic-bezier(.22, 1, .36, 1) both; }
+::view-transition-old(.card-out) { animation: card-out 180ms ease both; }
+@keyframes card-in { from { opacity: 0; transform: translateY(26px); } }
+@keyframes card-out { to { opacity: 0; transform: scale(.94); } }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; }
 
 @media (prefers-reduced-motion: reduce) {

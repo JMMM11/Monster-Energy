@@ -1,0 +1,33 @@
+.stack { --shut: clamp(78px, 7.2vw, 136px); --open: min(46vw, 84svh); position: relative; height: calc((var(--n) - 1) * var(--shut) + var(--open)); overflow: hidden; background: var(--black-primary); }
+.stack li { position: absolute; inset: 0 0 auto; height: var(--open); z-index: var(--i); overflow: hidden; contain: layout paint; background: var(--black-primary); box-shadow: 0 -4px 0 var(--black-primary); transform: translateY(calc(var(--i) * var(--shut) + var(--push) * (var(--open) - var(--shut)))); transition: transform 620ms var(--ease-power); }
+/* shut strips show the slice of the photograph where the subject is */
+.sk-pic { position: absolute; inset: 0; transform: translateY(calc(-1 * clamp(0px, var(--fy) * var(--open) - var(--shut) * .5, var(--open) - var(--shut)))); transition: transform 620ms var(--ease-power); }
+.stack li[data-on] .sk-pic { transform: none; }
+.sk-pic img { object-fit: cover; }
+.sk-pic .ink { filter: grayscale(1) contrast(1.15) brightness(.42); }
+.sk-pic .full { opacity: 0; transition: opacity 420ms ease; }
+.stack li[data-on] .full { opacity: 1; }
+.sk-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(5 6 4 / .74), rgb(5 6 4 / .1) 40%, rgb(5 6 4 / 0) 52%, rgb(5 6 4 / .88)); opacity: 0; transition: opacity 420ms ease; }
+.stack li[data-on] .sk-pic::after { opacity: 1; }
+.stack h2 { position: absolute; inset: 0 0 auto; z-index: 2; letter-spacing: 0; }
+.stack h2 button { display: block; width: 100%; height: var(--shut); padding-inline: var(--edge); overflow: hidden; font: 900 clamp(2rem, 5.5vw, 6.8rem)/var(--shut) var(--display); font-stretch: 62%; letter-spacing: -.012em; text-align: left; text-transform: uppercase; white-space: nowrap; transition: font-stretch 420ms var(--ease-out), color 160ms ease; }
+.stack li[data-on] button { font-stretch: 112%; }
+.stack h2 button:focus-visible { outline-offset: -6px; }
+.sk-body { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 60px; padding: 0 var(--edge) clamp(20px, 2.8vw, 48px); opacity: 0; transition: opacity 160ms ease; }
+.stack li[data-on] .sk-body { opacity: 1; transition: opacity 380ms ease 240ms; }
+.sk-body p { max-width: 24ch; font: 800 clamp(1.4rem, 2.1vw, 2.3rem)/1.08 var(--display); font-stretch: 80%; text-wrap: balance; }
+.sk-body .act { margin-top: 12px; color: var(--monster-green-bright); }
+.sk-body dl { display: flex; gap: clamp(24px, 3vw, 56px); }
+.sk-body dl div { display: flex; flex-direction: column-reverse; max-width: 21ch; }
+.sk-body dd { margin: 0 0 8px; font: 900 clamp(2.3rem, 4.6vw, 5.4rem)/.84 var(--display); font-stretch: 84%; letter-spacing: -.03em; font-variant-numeric: lining-nums; white-space: nowrap; }
+.sk-body dt { font-size: .9rem; line-height: 1.35; }
+/* the open photograph is a link too, for mouse and thumb */
+.sk-cover { position: absolute; inset: 0; z-index: 2; }
+@media (max-width: 860px) and (orientation: portrait), (max-width: 700px) {
+  .stack { --shut: 76px; --open: min(124vw, 72svh); }
+  .stack h2 button { font-size: min(2.2rem, 9.6vw); }
+  .stack li[data-on] button { font-stretch: 78%; }
+  .sk-pic::after { background: linear-gradient(rgb(5 6 4 / .74), rgb(5 6 4 / .1) 30%, rgb(5 6 4 / .2) 42%, rgb(5 6 4 / .92) 84%); }
+  .sk-body { flex-direction: column; align-items: flex-start; }
+  .sk-body dl div:nth-child(n + 2) { display: none; }
+}

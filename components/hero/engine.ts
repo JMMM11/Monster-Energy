@@ -233,9 +233,9 @@ export function mountHero(root: HTMLElement): HeroApi {
     document.documentElement.toggleAttribute('data-hero-off', !e!.isIntersecting)
   }, { threshold: [0, 0.35] })
   io.observe(root)
+  // the observer reports right after the first layout and again if a font changes the height of a text, so nothing here forces one
   const ro = new ResizeObserver(measure)
-  ro.observe(root)
-  void document.fonts.ready.then(() => { if (!dead) measure() })
+  for (const el of [root, ...slides.map(s => s.copy)]) ro.observe(el)
 
   /* first load: every plate decoded, then the first clip, then the other decoders one by one so no switch waits for them */
   async function warm(s: Slide) {
@@ -243,7 +243,7 @@ export function mountHero(root: HTMLElement): HeroApi {
     if (!v || s === slides[cur]) return
     try { await v.play(); await new Promise(r => setTimeout(r, 120)); if (s !== slides[cur]) { v.pause(); v.currentTime = 0 } } catch { /* it will load when its turn comes */ }
   }
-  measure(); setUi(0)
+  setUi(0)
   slides.forEach((s, i) => { s.el.inert = i > 0; s.video?.addEventListener('error', () => stopClip(s), { capture: true, ...on }) })
   void Promise.all(slides.map(s => s.img.decode().catch(() => {}))).then(() => {
     if (dead) return

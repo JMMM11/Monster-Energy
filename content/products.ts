@@ -153,7 +153,7 @@ export const PRODUCTS: Product[] = [
       en: 'Hawaiian punch named after the most famous wave on Oahu. It is in the US range, not in the Spanish one.',
     },
     set: { es: 'Atardecer de Oahu: una naranja, lichis y hojas de helecho a contraluz.', en: 'An Oahu sunset: an orange, lychees and fern leaves against the light.' },
-    stage: light('#ee4c36', '#c93f29', '#3b0d12', '#ffffff', '#160302', '#240504'), layout: 'center', photo: true, sizes: ['16 fl oz (US)'],
+    stage: light('#ee4c36', '#de563f', '#3b0d12', '#ffffff', '#160302', '#240504'), layout: 'center', photo: true, sizes: ['16 fl oz (US)'],
     facts: [{ market: 'US', can: '16 fl oz', per: CAN_US, kcal: 190, fat: 0, carbs: 48, sugars: 46, protein: 0, sodium: 80, caffeine: 160, source: FDC(2568230) }],
     ingredients: { es: 'Agua carbonatada, azúcar, glucosa, zumos de manzana, naranja, piña y maracuyá, puré de guayaba, taurina, cafeína, L-carnitina, vitaminas B3, B6 y B12.', en: 'Carbonated water, sugar, glucose, apple, orange, pineapple and passion fruit juice concentrates, guava purée, taurine, caffeine, L-carnitine L-tartrate, vitamins B3, B6 and B12.' },
     source: US + 'juice-monster/pipeline-punch/',

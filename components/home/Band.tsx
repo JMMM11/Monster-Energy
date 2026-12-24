@@ -16,7 +16,7 @@ export function Band({ lang, words, cans }: { lang: Lang; words: string[]; cans:
   return (
     <section className="band" aria-label={t('Deportes de la marca', 'The brand’s sports')} data-run={run ? '' : undefined}>
       <div className="band-tape">
-        <div className="band-run">{strip(false)}{strip(true)}</div>
+        <div className="band-run" data-bleed="">{strip(false)}{strip(true)}</div>
         <button type="button" aria-label={run ? t('Parar la franja', 'Stop the tape') : t('Mover la franja', 'Start the tape')} onClick={() => setRun(!run)}><Icon i={run ? 'pause' : 'play'} /></button>
       </div>
     </section>

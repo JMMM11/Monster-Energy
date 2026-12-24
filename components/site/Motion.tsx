@@ -27,5 +27,19 @@ export function Motion() {
     })
     return () => { gone = true; off() }
   }, [])
+
+  // While cards glide to a new place the browser hides them from the pointer: end the glide and hand the press over.
+  useEffect(() => {
+    const stop = new AbortController(), on = { capture: true, signal: stop.signal }
+    let late = false
+    addEventListener('pointerdown', () => { const v = document.activeViewTransition; late = !!v; v?.skipTransition() }, on)
+    addEventListener('click', e => {
+      const lost = late && e.detail > 0
+      late = false
+      const el = lost && document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>('a, button, label')
+      if (el && !el.contains(e.target as Node)) el.click()
+    }, on)
+    return () => stop.abort()
+  }, [])
   return null
 }

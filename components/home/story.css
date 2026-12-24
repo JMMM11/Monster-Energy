@@ -15,26 +15,27 @@
   .js .story h2 { position: absolute; z-index: 4; left: 0; right: 0; top: calc(var(--header) + 14px); }
   .js .story canvas { position: absolute; inset: 0; z-index: 2; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 500ms ease; pointer-events: none; }
   .js .story[data-gl] canvas { opacity: 1; }
-  .js .story-photo { position: absolute; z-index: 2; display: block; left: 50%; top: 50%; height: 78svh; width: auto; translate: -50% -48%; transition: opacity 300ms ease; }
+  /* stands where the 3D can will, on the side the figure leaves free */
+  .js .story-photo { position: absolute; z-index: 2; display: block; left: 50%; top: 50%; height: 74svh; width: auto; translate: calc(17vw - 50%) -46%; transition: opacity 300ms ease, translate 520ms var(--ease-power); }
+  .js .story:has(li:nth-child(even)[data-on]) .story-photo { translate: calc(-17vw - 50%) -46%; }
   .js .story[data-gl] .story-photo { opacity: 0; }
   .js .story li { position: absolute; inset: 0; padding: 0; pointer-events: none; }
-  .js .story li > b { position: absolute; z-index: 1; left: var(--edge); right: var(--edge); top: 47%; padding: 0; font-size: min(26vw, 62svh); line-height: .8; translate: 0 -50%; clip-path: inset(0 0 100% 0); transition: clip-path 520ms var(--ease-power); }
+  .js .story li > b { position: absolute; z-index: 1; left: var(--edge); right: var(--edge); top: 47%; padding: 0; font-size: min(62svh, (var(--can) - var(--half) - var(--edge)) / var(--em)); line-height: .8; translate: 0 -50%; clip-path: inset(0 0 100% 0); transition: clip-path 520ms var(--ease-power); }
   .js .story li:nth-child(even) > b { text-align: right; }
-  .js .story li:nth-child(2) > b { font-size: min(18vw, 48svh); }
-  .js .story li:nth-child(3) > b { font-size: min(17.5vw, 48svh); }
   .js .story h2 { transition: opacity 260ms ease; }
   .js .story:has(li:nth-child(n + 2)[data-on]) h2 { opacity: 0; }
-  .js .story li[data-on] > b { clip-path: inset(-10%); }
+  .js .story li[data-on] > b { clip-path: inset(-10% -10% -45%); } /* room for the tail of the g */
   .js .story li .wrap { position: absolute; z-index: 3; inset: auto 0 clamp(40px, 9svh, 96px); display: flex; }
   .js .story li:nth-child(even) .wrap { justify-content: flex-end; }
   .js .story li .wrap > div { max-width: 38ch; padding: 24px 26px; background: rgb(5 6 4 / .84); clip-path: polygon(18px 0, 100% 0, calc(100% - 18px) 100%, 0 100%); opacity: 0; transition: opacity 200ms ease; }
   .js .story li[data-on] .wrap > div { opacity: 1; transition: opacity 420ms ease 200ms; }
 }
-@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference), (orientation: portrait) and (prefers-reduced-motion: no-preference) {
   .js .story { height: 380svh; }
   .js .story li { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 20px; }
-  .js .story li > b, .js .story li:nth-child(n) > b { position: relative; z-index: 3; inset: auto; margin-inline: var(--gutter); translate: none; font-size: 25vw; line-height: .8; padding-bottom: 14px; text-align: left; }
+  .js .story li > b, .js .story li:nth-child(n) > b { position: relative; z-index: 3; inset: auto; margin-inline: var(--gutter); translate: none; font-size: 25vw; line-height: .8; padding-bottom: .2em; text-align: left; }
   .js .story li .wrap { position: relative; inset: auto; }
   .js .story li .wrap > div { max-width: none; width: 100%; padding: 18px 22px; }
   .js .story canvas { height: 74%; }
+  .js .story .story-photo { top: 42%; height: 52svh; translate: -50% -50%; }
 }

@@ -1,14 +1,15 @@
 'use client'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
-import { ViewTransition, addTransitionType, startTransition, useState, type ReactNode } from 'react'
+import { Activity, ViewTransition, addTransitionType, startTransition, useState, type ReactNode } from 'react'
 import { Icon } from '@/components/ui/atoms'
+import { Choice } from '@/components/ui/Choice'
 import { Sheet } from '@/components/ui/Sheet'
 import { FAMILIES, HUES, PRODUCTS, TASTES, caffeine, sugars, type Family, type Hue, type Product, type Taste } from '@/content/products'
 import { matches, read, wides, write, type Filters } from '@/lib/filters'
 import { href, num, tx, type Lang } from '@/lib/i18n'
 import { paint } from '@/lib/paint'
+import { useSearch } from '@/lib/query'
 import { Buy } from './Buy'
 import { Card } from './Card'
 import { Stand, World } from './World'
@@ -17,9 +18,9 @@ import './catalogue.css'
 const keys = <K extends string>(o: Record<K, unknown>) => Object.keys(o) as K[]
 const n = (f: Filters) => PRODUCTS.filter(p => matches(p, f)).length
 
-/** Reads the filters from the address. The server renders <Wall> with the whole range instead, so the page also works without scripts. */
+/** The whole range as it comes in the HTML, narrowed by the filters in the address. */
 export function Catalogue({ lang }: { lang: Lang }) {
-  const params = useSearchParams(), key = params.toString()
+  const key = useSearch(), params = new URLSearchParams(key)
   const [seen, setSeen] = useState(key), [f, setF] = useState<Filters>(() => read(params, lang)), [sheet, setSheet] = useState(false), [quick, setQuick] = useState<{ p: Product; open: boolean } | null>(null)
   // the header links to a family while this page is already open
   if (key !== seen) { setSeen(key); setF(read(params, lang)) }
@@ -34,7 +35,7 @@ export function Catalogue({ lang }: { lang: Lang }) {
 
   return (
     <>
-      <form className="cat-bar wrap" onSubmit={e => e.preventDefault()} aria-label={t('Filtros del catálogo', 'Range filters')}>
+      <form className="cat-bar wrap" data-js="" onSubmit={e => e.preventDefault()} aria-label={t('Filtros del catálogo', 'Range filters')}>
         <Families lang={lang} f={f} change={change} id="bar" />
         <div className="cat-more"><More lang={lang} f={f} change={change} id="bar" /></div>
         <p className="cat-count" aria-live="polite"><b>{list.length}</b> {list.length === 1 ? t('lata', 'can') : t('latas', 'cans')} {used > 0 && reset}</p>
@@ -49,7 +50,7 @@ export function Catalogue({ lang }: { lang: Lang }) {
             <button type="button" className="cta" onClick={() => change({})}>{t('Quitar los filtros', 'Clear the filters')}</button>
           </div>
         )}
-      <button type="button" className="cta cat-open" aria-haspopup="dialog" onClick={() => setSheet(true)}>{t('Filtrar', 'Filter')}{used > 0 && <b>{used}</b>}</button>
+      <button type="button" className="cta cat-open" data-js="" aria-haspopup="dialog" onClick={() => setSheet(true)}>{t('Filtrar', 'Filter')}{used > 0 && <b>{used}</b>}</button>
 
       <Sheet open={sheet} onClose={() => setSheet(false)} label={t('Filtros', 'Filters')} close={t('Cerrar los filtros', 'Close the filters')} side="bottom">
         <form className="cat-sheet" onSubmit={e => { e.preventDefault(); setSheet(false) }}>
@@ -66,16 +67,18 @@ export function Catalogue({ lang }: { lang: Lang }) {
   )
 }
 
-export function Wall({ lang, list, quick }: { lang: Lang; list: Product[]; quick?: (p: Product) => void }) {
+function Wall({ lang, list, quick }: { lang: Lang; list: Product[]; quick(p: Product): void }) {
   const t = tx(lang), wide = wides(list.length)
   return (
     <ul className="cat-wall wrap">
       {list.map((p, i) => (
         <ViewTransition key={p.slug} name={`card-${p.slug}`} default="none" update={{ filter: 'card', default: 'none' }} enter={{ filter: 'card-in', default: 'none' }} exit={{ filter: 'card-out', default: 'none' }}>
           <li data-wide={wide.has(i) ? '' : undefined}>
-            <Card lang={lang} p={p} wide={wide.has(i)} open={i % 4 === 0 || i % 4 === 3} morph eager={i < 4}>
-              {quick && <button type="button" className="pc-quick" aria-haspopup="dialog" aria-label={t(`Vista rápida de ${p.name}`, `Quick view of ${p.name}`)} onClick={() => quick(p)}><Icon i="plus" /></button>}
-            </Card>
+            <Activity>
+              <Card lang={lang} p={p} wide={wide.has(i)} open={i % 4 === 0 || i % 4 === 3} morph eager={i < 4}>
+                <button type="button" className="pc-quick" data-js="" aria-haspopup="dialog" aria-label={t(`Vista rápida de ${p.name}`, `Quick view of ${p.name}`)} onClick={() => quick(p)}><Icon i="plus" /></button>
+              </Card>
+            </Activity>
           </li>
         </ViewTransition>
       ))}
@@ -85,11 +88,8 @@ export function Wall({ lang, list, quick }: { lang: Lang; list: Product[]; quick
 
 type Part = { lang: Lang; f: Filters; change(f: Filters): void; id: string }
 function Families({ lang, f, change, id }: Part) {
-  const t = tx(lang), row = (k: Family | undefined, label: string) => {
-    const c = n({ ...f, family: k })
-    return <label key={label} data-off={c ? undefined : ''}><input type="radio" name={`${id}-family`} checked={f.family === k} onChange={() => change({ ...f, family: k })} />{label} <span>{c}</span></label>
-  }
-  return <fieldset className="cat-fam"><legend className="vh">{t('Familia', 'Family')}</legend>{row(undefined, t('Todas', 'All'))}{keys(FAMILIES).map(k => row(k, FAMILIES[k][lang]))}</fieldset>
+  const t = tx(lang), row = (k: Family | undefined, label: string) => ({ value: k ?? '', label, n: n({ ...f, family: k }) })
+  return <Choice legend={t('Familia', 'Family')} name={`${id}-family`} value={f.family ?? ''} onChange={v => change({ ...f, family: (v || undefined) as Family | undefined })} options={[row(undefined, t('Todas', 'All')), ...keys(FAMILIES).map(k => row(k, FAMILIES[k][lang]))]} />
 }
 /** Checkbox that behaves like a choice of one: pressing the active one again clears it. */
 function Pick({ on, set, children, title }: { on: boolean; set(on: boolean): void; children: ReactNode; title?: string }) {

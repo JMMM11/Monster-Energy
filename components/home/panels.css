@@ -12,15 +12,18 @@
 .pn-pic .ink { filter: grayscale(1) contrast(1.12) brightness(.58); }
 .pn-pic .full { opacity: 0; transition: opacity 420ms ease; }
 .panels li[data-on] .full { opacity: 1; }
+/* shade under the words, faded out on every side so it never ends in a line; it undoes the picture's own shift */
+.pn-pic::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 48% 80% at calc(4% - var(--shift) * 1%) 100%, rgb(5 6 4 / .94), rgb(5 6 4 / .72) 46%, transparent); opacity: 0; transition: opacity 420ms ease; }
+.panels li[data-on] .pn-pic::after { opacity: 1; }
 /* a thin dark seam on the slanted edge keeps two photographs apart */
 .panels li::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: calc(var(--lean) + 5px); background: var(--black-primary); clip-path: polygon(calc(100% - 5px) 0, 100% 0, 5px 100%, 0 100%); pointer-events: none; }
 .panels li:first-child::after { display: none; }
-.pn-side { position: absolute; left: calc((100% - 46%) / 12 + 22px); bottom: 26px; font: 800 clamp(1.3rem, 1.9vw, 2.2rem)/1 var(--display); font-stretch: 72%; white-space: nowrap; transform-origin: 0 50%; transform: rotate(-80deg); transition: opacity 240ms ease 200ms; }
+.pn-side { position: absolute; left: calc((100% - 46%) / 12 + 22px); bottom: 26px; font: 800 clamp(1.4rem, 1.9vw, 2.2rem)/1 var(--display); font-stretch: 72%; white-space: nowrap; transform-origin: 0 50%; transform: rotate(-80deg); transition: opacity 240ms ease 200ms; }
 .panels li[data-on] .pn-side { opacity: 0; transition-delay: 0ms; }
-.pn-text { position: absolute; left: 0; bottom: 0; width: 46%; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 120px calc(var(--lean) * .6) 40px clamp(34px, 5vw, 84px); background: linear-gradient(0deg, rgb(5 6 4 / .86), rgb(5 6 4 / .5) 55%, transparent); opacity: 0; transition: opacity 200ms ease; }
+.pn-text { position: absolute; left: 0; bottom: 0; width: 46%; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 120px calc(var(--lean) * .6) 40px clamp(34px, 5vw, 84px); opacity: 0; transition: opacity 200ms ease; }
 .panels li[data-on] .pn-text { opacity: 1; transition: opacity 420ms ease 260ms; }
 .panels li:first-child .pn-text { padding-left: var(--edge); }
-.pn-text b { font: 900 clamp(2.4rem, 4.6vw, 5rem)/.9 var(--display); font-stretch: 88%; letter-spacing: -.015em; }
+.pn-text b { font: 900 clamp(2.3rem, 4.6vw, 5rem)/.9 var(--display); font-stretch: 88%; letter-spacing: -.015em; }
 .pn-text > span:not(.act) { max-width: 34ch; font-size: clamp(1rem, 1.25vw, 1.25rem); line-height: 1.4; }
 .pn-text .act { color: var(--monster-green-bright); }
 @media (prefers-reduced-motion: no-preference) {
@@ -28,14 +31,15 @@
   .js .panels a::after { content: ""; position: absolute; inset: 0; background: var(--black-primary); transform-origin: 50% 100%; }
   .js .panels[data-seen] a::after { transform: scaleY(0); transition: transform 760ms var(--ease-power) calc(var(--i) * 75ms); }
 }
-@media (max-width: 860px) {
+@media (max-width: 860px) and (orientation: portrait), (max-width: 700px) {
   .sport-head { padding-inline: 12px; }
   .panels { --H: min(66svh, 520px); --lean: calc(var(--H) * .105); display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; padding-inline: 16px; scrollbar-width: none; scroll-timeline: --strip x; }
   .panels li, .panels li:first-child { position: relative; inset: auto; flex: 0 0 min(80vw, 420px); height: 100%; margin-right: calc(var(--lean) * -1 + 14px); transform: none; scroll-snap-align: start; clip-path: polygon(var(--lean) 0, 100% 0, calc(100% - var(--lean)) 100%, 0 100%); }
   .panels li::after, .pn-side { display: none; }
   .pn-pic { transform: none; }
   .pn-pic .ink { display: none; }
-  .pn-pic .full, .pn-text { opacity: 1; }
+  .pn-pic .full, .pn-text, .pn-pic::after { opacity: 1; }
+  .pn-pic::after { background: linear-gradient(0deg, rgb(5 6 4 / .9), rgb(5 6 4 / .5) 30%, transparent 62%); }
   .pn-text, .panels li:first-child .pn-text { width: 100%; padding: 110px calc(var(--lean) + 10px) 26px calc(var(--lean) * .55 + 16px); }
-  .pn-text b { font-size: 2.1rem; font-stretch: 70%; }
+  .pn-text b { font-size: 2rem; font-stretch: 70%; }
 }

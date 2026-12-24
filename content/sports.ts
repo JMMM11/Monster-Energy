@@ -24,7 +24,7 @@ const same = (s: string): T => ({ es: s, en: s })
 
 export const SPORTS: Sport[] = [
   {
-    slug: 'motocross', name: { es: 'Motocross', en: 'Motocross' }, photo: 'supercross', more: ['roost', 'mudrider', 'fmx'], series: 'sx',
+    slug: 'motocross', name: { es: 'Motocross', en: 'Motocross' }, photo: 'supercross', more: ['fmx', 'mudrider', 'roost'], series: 'sx',
     line: { es: 'Diecisiete noches de tierra dentro de un estadio.', en: 'Seventeen nights of dirt inside a stadium.' },
     body: [
       { es: 'El Supercross cambia el campo abierto por un estadio: saltos pegados, curvas cerradas y una salida que se decide en la primera recta. La temporada 2027 arranca el 9 de enero en Anaheim y termina el 15 de mayo en Salt Lake City, con San Antonio y Baltimore por primera vez en el calendario.', en: 'Supercross swaps open country for a stadium: back-to-back jumps, tight corners and a start decided on the first straight. The 2027 season opens on 9 January in Anaheim and ends on 15 May in Salt Lake City, with San Antonio and Baltimore on the calendar for the first time.' },

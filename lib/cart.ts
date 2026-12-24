@@ -1,6 +1,6 @@
 'use client'
 import { useSyncExternalStore } from 'react'
-import { PRODUCTS } from '@/content/products'
+import { PRODUCTS } from '../content/products.ts'
 
 export type Cart = Readonly<Record<string, number>>
 const KEY = 'monster-cart:1', MAX = 99, EMPTY: Cart = {}

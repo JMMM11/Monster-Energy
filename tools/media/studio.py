@@ -267,7 +267,7 @@ SETS = {
  'original-green': dict(at='left', stage='#0d120a', wall='#2c3626', glow='#a8ff28', rim='#d2ff96', texture=('textures', 'concrete_wall_006', 3.2, 6), spot=(4200, 34), kinds=['ice', 'shard', 'shard', 'ice', 'ice', 'shard', 'ice']),
  'ultra-white': dict(at='right', stage='#a4adb7', wall='#adb6c0', glow='#f3f8ff', rim='#ffffff', key=1.5, kinds=['ice', 'chrome', 'chrome', 'ice', 'chrome', 'ice', 'chrome']),
  'mango-loco': dict(at='tilt', stage='#a34a02', wall='#b05202', glow='#ffd98a', rim='#fff2d8', key=1.15, kinds=['mango', 'petal', 'mango', 'petal', 'petal', 'mango', 'petal', 'mango']),
- 'pipeline-punch': dict(at='center', stage='#a5483c', wall='#c4594c', glow='#ffa98c', rim='#ffd8c4', key=1.0, spot=(3000, 40), kinds=['scan:food_lychee_01', 'orange', 'scan:food_lychee_01', 'scan:food_lychee_01'], fern=[(-1.75, 1.0, 1.25, 1.9, -.5), (1.85, 1.2, .95, 2.1, .6), (-1.5, -2.6, .1, 1.3, .3)]),
+ 'pipeline-punch': dict(at='center', stage='#a5483c', wall='#c4594c', glow='#ffa98c', rim='#ffd8c4', key=1.0, spot=(3000, 40), kinds=['scan:food_lychee_01', 'orange', 'scan:food_lychee_01', 'scan:food_lychee_01'], fern=[(-2.2, 1.0, .62, 1.7, -.5), (2.3, 1.2, .5, 2.0, .6), (-1.5, -2.6, .1, 1.3, .3)], at0=(-1.36, -.5, .86, .30)),  # clear of the title, which is black
  'ultra-paradise': dict(at='left', stage='#12250a', wall='#24401a', glow='#c8ff70', rim='#e2ffb0', spot=(3400, 38), kinds=['scan:food_kiwi_01', 'scan:food_lime_01', 'scan:food_lime_01', 'scan:food_kiwi_01', 'scan:food_lime_01', 'scan:food_kiwi_01'], fern=[(1.25, 1.2, .70, 1.8, .4), (-1.75, 1.4, .95, 2.2, -.4), (-2.1, -2.6, .1, 1.2, .2)]),
  'ultra-gold': dict(at='right', stage='#140d04', wall='#2c1e08', glow='#ffcf66', rim='#ffdf9a', key=1.7, spot=(3000, 36), kinds=['strip:#d79a1e', 'ball:#e8b53a', 'ball:#e8b53a', 'strip:#d79a1e', 'ball:#c98f1c', 'strip:#d79a1e', 'ball:#e8b53a', 'ball:#e8b53a']),
  'ultra-red': dict(at='tilt', stage='#1a0305', wall='#33060a', glow='#ff3a34', rim='#ff9a86', spot=(4200, 36), kinds=['strip:#d11420', 'strip:#e01a22', 'strip:#b80f1a', 'strip:#d11420', 'strip:#e01a22', 'strip:#d11420', 'strip:#b80f1a'], many=('spark', 46, .05, .20)),
@@ -292,7 +292,7 @@ def world():
         if at == 'tilt': c.rotation_euler.y = math.radians(12); c.location = (-.17, 0, .13)
     rng = random.Random(SLIDE)
     for i, kind in enumerate(d['kinds']):
-        x, y, z, size = SPOTS[at][i % 10]; o = prop(kind, size * (1.5 if 'petal' in kind else 1), 60 + i); o.location = (x, y, z); o.rotation_euler = [rng.uniform(0, 2 * math.pi) for _ in range(3)]
+        x, y, z, size = d['at0'] if i == 0 and 'at0' in d else SPOTS[at][i % 10]; o = prop(kind, size * (1.5 if 'petal' in kind else 1), 60 + i); o.location = (x, y, z); o.rotation_euler = [rng.uniform(0, 2 * math.pi) for _ in range(3)]
     if 'many' in d:
         kind, n, lo, hi = d['many']; half = 3.456; x0 = -FX[at] * half; placed = []
         while len(placed) < n:

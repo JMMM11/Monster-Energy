@@ -1,0 +1,4 @@
+.loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--duration-medium) ease; }
+.loop[data-on] { opacity: 1; }
+.loop-do { position: absolute; z-index: 1; right: var(--edge); top: 50%; display: grid; place-items: center; width: 46px; height: 46px; background: rgb(11 13 9 / .82); color: var(--text-primary); }
+.loop-do .ico { font-size: 17px; }

@@ -1,0 +1,15 @@
+.shut { position: relative; isolation: isolate; display: grid; align-items: end; min-height: max(100svh, 660px); padding: 44svh var(--edge) clamp(60px, 9svh, 120px); background: #000; overflow: clip; }
+.shut-roll { position: absolute; inset: 0; z-index: -1; background: #262c22; border-bottom: 26px solid #1a1f16; }
+.shut-roll i { position: absolute; inset: 0; background: url(/media/tex/shutter.webp) 50% 0 / max(900px, 100vw) auto; }
+.shut-paint { position: absolute; inset: calc(var(--header) + 5svh) 4vw auto; color: var(--monster-green); }
+.shut[data-jam] .shut-roll { inset: -9% -5% 17%; rotate: -2.4deg; box-shadow: 0 30px 50px #000; }
+.shut[data-jam] .shut-paint { inset: calc(var(--header) + 14svh) 9vw auto; }
+.shut-note { position: relative; justify-self: end; width: min(560px, 100%); padding: clamp(28px, 3vw, 44px); background: var(--paper) url(/media/tex/paper.webp); color: var(--paper-ink); rotate: 2.2deg; box-shadow: 0 2px 2px rgb(0 0 0 / .5), 0 22px 34px -10px rgb(0 0 0 / .7); }
+.shut-note::before, .shut-note::after { content: ""; position: absolute; top: -17px; width: 118px; height: 36px; background: rgb(222 214 176 / .72); box-shadow: 0 1px 3px rgb(0 0 0 / .35); }
+.shut-note::before { left: -30px; rotate: -34deg; }
+.shut-note::after { right: -30px; rotate: 31deg; }
+.shut-note :focus-visible { outline-color: var(--paper-ink); }
+.shut-note h1 { font-size: clamp(2.3rem, 4.6vw, 4.4rem); font-stretch: 72%; }
+.shut-note p { margin-top: 14px; font-size: 1.12rem; line-height: 1.45; }
+.shut-note div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; margin-top: 26px; }
+@media (max-width: 640px) { .shut { padding-top: 38svh; } .shut-note { rotate: 1.2deg; } }
