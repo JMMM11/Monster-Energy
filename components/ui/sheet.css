@@ -1,0 +1,28 @@
+.sheet { position: fixed; background: var(--surface-primary); overflow: hidden; opacity: 0; transition: transform 320ms var(--ease-out), opacity 200ms ease, display 320ms allow-discrete, overlay 320ms allow-discrete; }
+.sheet[open] { opacity: 1; transform: none; }
+.sheet::backdrop { background: rgb(0 0 0 / 0); transition: background 320ms ease, display 320ms allow-discrete, overlay 320ms allow-discrete; }
+.sheet[open]::backdrop { background: rgb(0 0 0 / .66); }
+.sheet-in { position: relative; width: 100%; height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+.sheet-x { position: absolute; right: 14px; top: 12px; z-index: 3; display: grid; place-items: center; width: 48px; height: 48px; font-size: 20px; transition: transform var(--duration-fast) var(--ease-out); }
+.sheet-x:active { transform: scale(.94); }
+
+.sheet.right { inset: 0 0 0 auto; width: min(480px, 100vw); height: 100dvh; transform: translateX(100%); }
+.sheet.top { inset: 0 0 auto; width: 100vw; height: auto; max-height: 86dvh; transform: translateY(-40px); display: none; }
+.sheet.top[open] { display: flex; }
+.sheet.top .sheet-in { height: auto; }
+.sheet.full { inset: 0; width: 100vw; height: 100dvh; background: var(--monster-green); color: #0b0d08; clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); transition: clip-path 420ms var(--ease-power), display 420ms allow-discrete, overlay 420ms allow-discrete; opacity: 1; }
+.sheet.full[open] { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 130%); }
+.sheet.bottom { inset: auto 0 0; width: 100vw; max-height: 88dvh; display: none; transform: translateY(100%); }
+.sheet.bottom[open] { display: flex; }
+.sheet.bottom .sheet-in { height: auto; }
+.sheet.center { inset: 0; margin: auto; width: min(1040px, calc(100vw - 24px)); height: fit-content; max-height: calc(100dvh - 24px); transform: scale(.97); }
+.sheet.center .sheet-in { max-height: calc(100dvh - 24px); }
+@starting-style {
+  .sheet[open] { opacity: 0; }
+  .sheet[open]::backdrop { background: rgb(0 0 0 / 0); }
+  .sheet.right[open] { transform: translateX(100%); }
+  .sheet.bottom[open] { transform: translateY(100%); }
+  .sheet.top[open] { transform: translateY(-40px); }
+  .sheet.full[open] { opacity: 1; clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
+  .sheet.center[open] { transform: scale(.97); }
+}

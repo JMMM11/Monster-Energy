@@ -1,0 +1,116 @@
+/* A 1440 x 900 frame scaled by --u. Everything inside a slide is measured in that frame, in plain CSS,
+   so the first paint is already in place and nothing moves when the script arrives. */
+.hero {
+  --w: calc(100cqw / 1440);
+  --h: calc(100cqh / 900);
+  --u: min(max(var(--w), var(--h)), min(var(--w), var(--h)) * 1.12, (100cqh - 68 * var(--nu)) / 790);
+  --ox: calc((100cqw - 1440 * var(--u)) / 2);
+  --oy: min((100cqh - 900 * var(--u)) / 2, 100cqh - 870 * var(--u));
+  --mb: clamp(0px, var(--oy) * 100, 54 * var(--u));
+  --copyH: 300px;
+  container: hero / size;
+  position: relative; width: 100%; height: 100svh; min-height: 340px; overflow: hidden; isolation: isolate;
+  background: #000; touch-action: pan-y;
+}
+.slide { position: absolute; inset: 0; background: linear-gradient(var(--top) 0 30%, var(--stage) 60%); color: var(--ink); visibility: hidden; }
+.slide.is-on { visibility: visible; }
+
+.art { position: absolute; left: var(--ox); top: var(--oy); width: calc(1440 * var(--u)); height: calc(900 * var(--u)); overflow: hidden; }
+.art::after {
+  --mx: clamp(0px, var(--ox) * 100, 100.8 * var(--u));
+  --my: clamp(0px, var(--oy) * 100, 54 * var(--u));
+  --half: color-mix(in srgb, var(--stage) 55%, transparent);
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--stage), var(--half) calc(var(--mx) * .4), transparent var(--mx)),
+    linear-gradient(270deg, var(--stage), var(--half) calc(var(--mx) * .4), transparent var(--mx)),
+    linear-gradient(180deg, var(--top), color-mix(in srgb, var(--top) 55%, transparent) calc(var(--my) * .4), transparent var(--my)),
+    linear-gradient(0deg, var(--stage), var(--half) calc(var(--mb) * .4), transparent var(--mb));
+}
+.mv { position: relative; z-index: 1; width: 100%; height: 100%; }
+.mv.ghost { position: absolute; inset: 0; }
+.mv .plate { width: 100%; aspect-ratio: 2048 / 1280; object-fit: cover; object-position: 50% 0; }
+.mv .mir { position: absolute; top: 0; width: 100%; height: 100%; background: var(--img) 50% 0 / 100% auto no-repeat; transform: scaleX(-1); }
+.mv .mir.l { right: 100%; }
+.mv .mir.r { left: 100%; }
+.mv .vid { position: absolute; left: 0; top: 0; width: 100%; height: 90%; opacity: 0; }
+.mv .vid.on, .js .mv .vid.boot { opacity: 1; }
+.mv .vid > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mv .vid img { object-fit: cover; object-position: 50% 0; }
+.mv .vid video { object-fit: fill; opacity: 0; }
+.mv .vid video.on { opacity: 1; }
+.mv .seam { position: absolute; inset: 0; background: var(--img) 0 0 / 100% auto no-repeat; mask: linear-gradient(180deg, transparent 77.4%, #000 90%); }
+
+.copy { position: absolute; z-index: 4; left: calc(var(--ox) + 320 * var(--u)); top: calc(var(--oy) + 499 * var(--u)); width: calc(801 * var(--u)); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.copy.ghost, .mv.ghost { pointer-events: none; will-change: transform, opacity; }
+.copy .pill { display: flex; align-items: center; height: calc(43 * var(--u)); padding: 0 calc(19 * var(--u)) 0 calc(20.5 * var(--u)); border: max(1.4px, 1.6 * var(--u)) solid var(--pill); border-radius: 999px; color: var(--pill); font: 760 max(12px, 15.4 * var(--u)) / 1 var(--display); font-stretch: 115%; letter-spacing: .13em; text-transform: uppercase; }
+.copy h1, .copy h2 { margin-top: calc(12 * var(--u)); font: 900 calc(83 * var(--u)) / calc(71 * var(--u)) var(--display); font-stretch: 112%; letter-spacing: -.005em; text-transform: uppercase; white-space: nowrap; }
+.copy h1 span, .copy h2 span, .copy p span { display: block; }
+.copy p { margin-top: calc(8 * var(--u)); color: var(--muted); font-size: max(14.5px, 16 * var(--u)); line-height: 1.5; }
+.copy .row { display: flex; gap: calc(15 * var(--u)); margin-top: calc(17 * var(--u)); }
+.copy .btn { display: inline-flex; align-items: center; justify-content: center; min-width: calc(152 * var(--u)); height: max(42px, 45 * var(--u)); padding: 0 calc(20 * var(--u)); border-radius: 999px; font-size: max(13.5px, 13.6 * var(--u)); font-weight: 550; white-space: nowrap; transition: transform 350ms cubic-bezier(.2, .7, .2, 1); }
+.copy .btn.fill { background: var(--fill); color: var(--fillInk); }
+.copy .btn.line { border: max(1.4px, 1.6 * var(--u)) solid var(--line); color: var(--lineInk); }
+.copy .btn:active { transform: scale(.97); transition-duration: 120ms; }
+.copy .btn:focus-visible { outline-color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .copy .btn:hover { transform: translateY(-1px); } }
+
+.hero .side { position: absolute; z-index: 5; top: calc(var(--oy) + 367 * var(--u)); display: grid; place-items: center; width: max(32px, 46 * var(--u)); aspect-ratio: 1; border-radius: 50%; background: #fafafa; color: #0b0f18; box-shadow: 0 2px 10px rgb(0 0 0 / .16); transition: transform var(--duration-base) var(--ease-out); }
+.hero .side::after { content: ""; position: absolute; inset: -6px; }
+.hero .side .ico { font-size: calc(max(32px, 46 * var(--u)) * .42); }
+.hero .side.prev { left: calc(20 * var(--nu)); }
+.hero .side.prev .ico { transform: scaleX(-1); }
+.hero .side.next { right: calc(20 * var(--nu)); }
+.hero .side:active { transform: scale(.94); }
+@media (hover: hover) and (pointer: fine) { .hero .side:hover { transform: scale(1.06); } }
+
+.hero .rail { position: absolute; z-index: 5; left: 50%; top: calc(var(--oy) + 843 * var(--u)); transform: translateX(-50%); display: flex; align-items: center; gap: max(6px, 8 * var(--u)); color: var(--navInk); transition: color 450ms ease; }
+.hero .rail [role="tab"] { position: relative; width: calc(46 * var(--u)); min-width: 30px; height: max(3px, 4 * var(--u)); background: currentColor; opacity: .32; transition: opacity 450ms ease; }
+.hero .rail [role="tab"]::after { content: ""; position: absolute; inset: -20px -4px; }
+.hero .rail [role="tab"][aria-selected="true"] { opacity: 1; }
+.hero .rail .hold { position: absolute; left: 100%; margin-left: 4px; display: grid; place-items: center; width: 44px; height: 44px; font-size: 11px; }
+.hero :is(.side, .rail button):focus-visible { outline-color: var(--navInk); }
+
+/* the can on its way to the cart */
+.fly { position: fixed; z-index: 65; pointer-events: none; filter: drop-shadow(0 14px 18px rgb(0 0 0 / .28)); }
+.fly i { display: block; width: 100%; height: 100%; }
+
+/* phones, tablets and portrait windows: product on top, copy beneath it */
+@media (max-width: 820px), (orientation: portrait) {
+  .hero {
+    --u: min(100cqw / 480, (100cqh - 136px - var(--copyH)) / 425);
+    --ox: calc(50cqw - 728 * var(--u));
+    --oy: calc(64px + max(0px, (100cqh - 128px - 425 * var(--u) - var(--copyH)) / 2) - 80 * var(--u));
+  }
+  .art::after { --my: calc(81 * var(--u)); --mb: calc(216 * var(--u)); }
+  .copy { left: 16px; right: 16px; width: auto; top: calc(var(--oy) + 505 * var(--u)); }
+  .copy .pill { height: 34px; padding: 0 15px 0 16px; border-width: 1.4px; font-size: 12.5px; }
+  .copy h1, .copy h2 { margin-top: 14px; font-size: min(84px, 12.6vw); line-height: .86; }
+  .copy p { max-width: 30em; font-size: 15px; line-height: 22px; text-wrap: balance; }
+  .copy p span { display: inline; }
+  .copy .row { gap: 12px; margin-top: 17px; }
+  .copy .btn { min-width: 0; height: 44px; padding: 0 24px; font-size: 14.5px; border-width: 1.4px; }
+  .hero .side { width: 40px; top: calc(var(--oy) + 300 * var(--u)); }
+  .hero .side .ico { font-size: 17px; }
+  .hero .side.prev { left: 12px; }
+  .hero .side.next { right: 12px; }
+  .hero .rail { top: auto; bottom: max(32px, env(safe-area-inset-bottom)); gap: 7px; }
+  .hero .rail [role="tab"] { width: 34px; height: 3px; }
+}
+@media (max-width: 379px) { .copy .btn { padding: 0 16px; font-size: 14px; } }
+
+/* a phone on its side has no height for the stacked frame: can on the left, words on the right */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero { --u: calc((100cqh - 60px) / 440); --ox: calc(27cqw - 728 * var(--u)); --oy: calc(58px - 84 * var(--u)); --mb: calc(120 * var(--u)); }
+  .art::after { --mx: calc(300 * var(--u)); background: linear-gradient(270deg, var(--stage), var(--half) calc(var(--mx) * .4), transparent var(--mx)), linear-gradient(0deg, var(--stage), transparent var(--mb)); }
+  .copy { left: 50%; right: 64px; width: auto; top: 58px; bottom: 34px; justify-content: center; align-items: flex-start; text-align: left; }
+  .copy .pill { height: 28px; padding: 0 12px; font-size: 11.5px; }
+  .copy h1, .copy h2 { margin-top: 10px; font-size: min(12cqh, 5.4cqw); line-height: .88; }
+  .copy p { margin-top: 8px; font-size: 14px; line-height: 20px; }
+  .copy p span { display: inline; }
+  .copy .row { margin-top: 12px; gap: 10px; }
+  .copy .btn { height: 44px; padding: 0 18px; font-size: 14px; }
+  .hero .side { top: 46%; }
+  .hero .rail { top: auto; bottom: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .js .mv .vid.boot { opacity: 0; } }

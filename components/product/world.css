@@ -1,0 +1,15 @@
+/* A 16:10 picture as tall as --H whose can spot lands on --x of the parent. Plain left/top, no transform: the title has to slip between picture and can. */
+.world { position: absolute; z-index: -1; top: var(--T, 0px); left: calc(var(--x, .5) * 100% - var(--at) * .016 * var(--H)); width: calc(1.6 * var(--H)); height: var(--H); }
+.world picture { display: block; height: 100%; }
+.world img { width: 100%; height: 100%; }
+.world > i { position: absolute; top: 0; width: 100%; height: 100%; background: var(--set) 0 0 / 100% 100% no-repeat; transform: scaleX(-1); }
+.world > i:first-child { right: calc(100% - 1px); }
+.world > i:nth-child(2) { left: calc(100% - 1px); }
+
+.stand { position: absolute; z-index: 2; left: calc(var(--x, .5) * 100%); top: calc(var(--T, 0px) + .5 * var(--H)); height: calc(.803 * var(--H)); aspect-ratio: 520 / 1280; translate: -50% -50%; }
+/* a little smaller, so the lid clears the menu */
+.stand[data-tilt] { top: calc(var(--T, 0px) + .475 * var(--H)); height: calc(.747 * var(--H)); rotate: 12deg; }
+.stand img { width: 100%; height: 100%; }
+/* no free photograph of this can: its outline says what belongs here */
+.can-slot { display: grid; place-items: center; padding: 14%; background: color-mix(in srgb, var(--product-text) 16%, transparent); clip-path: polygon(11% 0, 89% 0, 91% 1.2%, 90% 2.6%, 97% 6.6%, 100% 9%, 100% 92.5%, 97.5% 95.8%, 90% 99%, 84% 100%, 16% 100%, 10% 99%, 2.5% 95.8%, 0 92.5%, 0 9%, 3% 6.6%, 10% 2.6%, 9% 1.2%); }
+.can-slot p { color: var(--product-text); font-size: clamp(.7rem, calc(.021 * var(--H)), 1rem); line-height: 1.35; text-align: center; overflow-wrap: anywhere; }

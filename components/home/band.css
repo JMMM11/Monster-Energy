@@ -1,0 +1,14 @@
+.band { position: relative; z-index: 6; height: clamp(76px, 7.6vw, 124px); margin-top: calc(-1 * clamp(14px, 2vw, 30px)); }
+.band-tape { position: absolute; left: -2vw; right: -2vw; top: 0; height: 100%; display: flex; align-items: center; background: var(--monster-green); color: #0b0d08; transform: rotate(-2.4deg); box-shadow: 0 18px 40px rgb(0 0 0 / .35); }
+.band-run { display: flex; width: max-content; animation: tape 48s linear infinite paused; }
+.band[data-run] .band-run { animation-play-state: running; }
+.band:hover .band-run { animation-play-state: paused; }
+@media (max-width: 820px) { .band { margin-top: -10px; } }
+@keyframes tape { to { transform: translateX(-50%); } }
+.band ul { display: flex; align-items: center; }
+.band li { display: flex; align-items: center; font: 900 clamp(38px, 5vw, 84px)/1 var(--display); font-stretch: 100%; letter-spacing: -.02em; text-transform: uppercase; white-space: nowrap; }
+.band li:nth-child(3n + 2) { font-stretch: 62%; letter-spacing: 0; }
+.band li:nth-child(3n) { font-stretch: 125%; }
+.band li img { width: clamp(24px, 2.9vw, 48px); margin: 0 clamp(34px, 4.4vw, 74px); transform: rotate(74deg); }
+.band button { position: absolute; right: calc(2vw + 10px); bottom: 8px; display: grid; place-items: center; width: 44px; height: 44px; background: #0b0d08; color: var(--monster-green); font-size: 13px; }
+.band button:focus-visible { outline-color: #0b0d08; }

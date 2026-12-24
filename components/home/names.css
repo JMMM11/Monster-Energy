@@ -1,0 +1,35 @@
+.names { position: relative; z-index: 3; background: var(--monster-green); color: #0b0d08; padding-block: clamp(70px, 8vw, 130px) clamp(90px, 11vw, 180px); overflow: clip; }
+.names :focus-visible { outline-color: #0b0d08; }
+.names-in { position: relative; }
+.names header { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: clamp(20px, 3vw, 48px); }
+.names h2 { font-size: clamp(2rem, 3.4vw, 3.4rem); font-stretch: 74%; font-weight: 800; }
+.names li { contain: layout; }
+.names li a { position: relative; z-index: 2; display: flex; align-items: baseline; gap: 20px; width: fit-content; }
+.names li b { font: 900 clamp(3.4rem, 7.9vw, 9.4rem)/.86 var(--display); font-stretch: 62%; letter-spacing: -.02em; text-transform: uppercase; white-space: nowrap; transition: font-stretch 380ms var(--ease-out); }
+.names li[data-on] b { font-stretch: 125%; }
+.names li small { font-size: 1rem; font-weight: 600; opacity: 0; transition: opacity 160ms ease; }
+.names li[data-on] small { opacity: 1; transition-delay: 160ms; }
+.nm-card { display: none; }
+.names figure { position: absolute; right: 0; top: clamp(70px, 6.6vw, 110px); width: min(38%, 560px); aspect-ratio: 4 / 5; }
+.names figure > span { position: absolute; inset: 0; overflow: hidden; clip-path: polygon(100% 0, 100% 0, 80% 100%, 80% 100%); transition: clip-path 0s 420ms; }
+.names figure > span[data-on] { z-index: 1; clip-path: polygon(20% 0, 100% 0, 80% 100%, 0 100%); transition: clip-path 420ms var(--ease-out); }
+.names figure img { object-fit: cover; }
+.names .ink { filter: grayscale(1) contrast(1.25); mix-blend-mode: multiply; background: var(--monster-green); }
+.names figure > span { background: var(--monster-green); }
+.names .full { opacity: 0; transition: opacity 360ms ease; }
+.names [data-live] .full { opacity: 1; }
+.names figcaption { position: absolute; z-index: 2; left: 0; right: 20%; top: calc(100% + 14px); line-height: 1.4; }
+.names figcaption b { display: block; font-weight: 700; }
+@media (max-width: 860px) {
+  .names { padding-bottom: 90px; }
+  .names header { flex-direction: column; gap: 4px; }
+  .names h2 { font-size: clamp(2.4rem, 10.6vw, 4rem); }
+  .names figure { display: none; }
+  .names ul { display: flex; gap: 14px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .names li { flex: 0 0 min(74vw, 380px); scroll-snap-align: start; }
+  .names li a { flex-direction: column; align-items: stretch; gap: 6px; width: auto; }
+  .nm-card { display: block; position: relative; background: var(--monster-green); aspect-ratio: 4 / 5; overflow: hidden; clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%); }
+  .nm-card img { object-fit: cover; filter: grayscale(1) contrast(1.2); mix-blend-mode: multiply; }
+  .names li b, .names li[data-on] b { margin-top: 10px; font-size: min(15vw, 72px); font-stretch: 78%; transition: none; }
+  .names li small { opacity: 1; }
+}

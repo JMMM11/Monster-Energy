@@ -1,0 +1,40 @@
+.story { position: relative; background: var(--black-primary); color: var(--text-primary); }
+.story h2 { font-size: clamp(2rem, 3.4vw, 3.4rem); font-stretch: 74%; font-weight: 800; }
+.story canvas { display: none; }
+.story-pin { padding-block: clamp(80px, 9vw, 150px); }
+.story li { position: relative; padding-top: 48px; }
+.story li > b { display: block; padding-inline: var(--edge); color: var(--monster-green); font: 900 clamp(6rem, 24vw, 26rem)/.8 var(--display); font-stretch: 84%; letter-spacing: -.045em; white-space: nowrap; }
+.story li .wrap > div { max-width: 46ch; padding-top: 20px; }
+.story h3 { font-size: clamp(1.7rem, 2.6vw, 2.8rem); font-stretch: 76%; }
+.story p { margin-top: 12px; color: var(--text-secondary); }
+.story-photo { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .story { height: 430svh; }
+  .js .story-pin { position: sticky; top: 0; height: 100svh; padding: 0; overflow: clip; isolation: isolate; }
+  .js .story h2 { position: absolute; z-index: 4; left: 0; right: 0; top: calc(var(--header) + 14px); }
+  .js .story canvas { position: absolute; inset: 0; z-index: 2; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 500ms ease; pointer-events: none; }
+  .js .story[data-gl] canvas { opacity: 1; }
+  .js .story-photo { position: absolute; z-index: 2; display: block; left: 50%; top: 50%; height: 78svh; width: auto; translate: -50% -48%; transition: opacity 300ms ease; }
+  .js .story[data-gl] .story-photo { opacity: 0; }
+  .js .story li { position: absolute; inset: 0; padding: 0; pointer-events: none; }
+  .js .story li > b { position: absolute; z-index: 1; left: var(--edge); right: var(--edge); top: 47%; padding: 0; font-size: min(26vw, 62svh); line-height: .8; translate: 0 -50%; clip-path: inset(0 0 100% 0); transition: clip-path 520ms var(--ease-power); }
+  .js .story li:nth-child(even) > b { text-align: right; }
+  .js .story li:nth-child(2) > b { font-size: min(18vw, 48svh); }
+  .js .story li:nth-child(3) > b { font-size: min(17.5vw, 48svh); }
+  .js .story h2 { transition: opacity 260ms ease; }
+  .js .story:has(li:nth-child(n + 2)[data-on]) h2 { opacity: 0; }
+  .js .story li[data-on] > b { clip-path: inset(-10%); }
+  .js .story li .wrap { position: absolute; z-index: 3; inset: auto 0 clamp(40px, 9svh, 96px); display: flex; }
+  .js .story li:nth-child(even) .wrap { justify-content: flex-end; }
+  .js .story li .wrap > div { max-width: 38ch; padding: 24px 26px; background: rgb(5 6 4 / .84); clip-path: polygon(18px 0, 100% 0, calc(100% - 18px) 100%, 0 100%); opacity: 0; transition: opacity 200ms ease; }
+  .js .story li[data-on] .wrap > div { opacity: 1; transition: opacity 420ms ease 200ms; }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  .js .story { height: 380svh; }
+  .js .story li { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 20px; }
+  .js .story li > b, .js .story li:nth-child(n) > b { position: relative; z-index: 3; inset: auto; margin-inline: var(--gutter); translate: none; font-size: 25vw; line-height: .8; padding-bottom: 14px; text-align: left; }
+  .js .story li .wrap { position: relative; inset: auto; }
+  .js .story li .wrap > div { max-width: none; width: 100%; padding: 18px 22px; }
+  .js .story canvas { height: 74%; }
+}
