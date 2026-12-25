@@ -2,6 +2,7 @@
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import type { CanView, Pose } from '@/components/three/can'
+import { DragTip } from '@/components/ui/DragTip'
 import { tx, type Lang } from '@/lib/i18n'
 
 const MAX = 32 // degrees: past this the photograph of the label runs out
@@ -39,6 +40,7 @@ export function Turn({ lang, slug, name, rim }: { lang: Lang; slug: string; name
         onPointerDown={e => { drag.current = { x: e.clientX, yaw }; e.currentTarget.setPointerCapture(e.pointerId) }}
         onPointerMove={e => { if (drag.current) turn(drag.current.yaw + ((e.clientX - drag.current.x) / e.currentTarget.clientWidth) * 150) }}
         onPointerUp={() => { drag.current = null }} onPointerCancel={() => { drag.current = null }} />
+      {state === 'on' && <DragTip>{t('Arrastra', 'Drag')}</DragTip>}
       {state !== 'off' && (
         <div className="turn-bar">
           <label><span>{t('Girar', 'Turn')}</span><input type="range" min={-MAX} max={MAX} value={yaw} disabled={state === 'wait'} onChange={e => turn(+e.target.value)} aria-valuetext={t(`${yaw} grados`, `${yaw} degrees`)} /></label>

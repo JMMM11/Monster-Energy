@@ -60,7 +60,6 @@
 .army h2 { font-size: clamp(2.5rem, 6vw, 6.6rem); font-stretch: 78%; line-height: .88; letter-spacing: -.02em; }
 .army-txt > p { max-width: 48ch; margin-top: 22px; }
 .army .cta { margin: 28px 0 0 6px; }
-.army-post { grid-column: 8 / -1; display: contents; }
 .yp-form { grid-column: 1 / span 6; display: grid; gap: 8px; margin-top: 40px; }
 .yp-form > label, .yp-form legend { font-weight: 600; }
 .yp-form input[type="text"] { width: min(100%, 420px); min-height: 58px; padding: 0 18px; border: 0; background: var(--surface-secondary); font: 800 1.7rem/1 var(--display); font-stretch: 80%; text-transform: uppercase; }

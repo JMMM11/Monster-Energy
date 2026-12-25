@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
 import { Rush } from '@/components/ui/atoms'
+import { DragTip } from '@/components/ui/DragTip'
 import { OFFICIAL } from '@/content/links'
 import { href, tx, type Lang } from '@/lib/i18n'
 
@@ -80,6 +81,7 @@ export function Shutter({ lang, children }: { lang: Lang; children: ReactNode })
             })}
           </ul>
           <i className="mw-slats soft" aria-hidden="true" />
+          <DragTip>{t('Arrastra', 'Drag')}</DragTip>
           <p className="mw-rail">{t('Las pegatinas se despegan. Arrástralas.', 'The stickers peel off. Drag them.')}</p>
         </div>
         <div className="mw-stage">{children}</div>

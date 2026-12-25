@@ -3,7 +3,8 @@
 .cat-top h1 { position: relative; z-index: -2; }
 .cat-team { position: relative; height: clamp(250px, 29vw, 500px); margin-top: clamp(20px, 3.4vw, 60px); }
 .cat-team ul { position: absolute; left: 50%; bottom: 0; display: flex; align-items: flex-end; width: max(100%, 940px); translate: -50% 0; }
-.cat-team li { flex: 1 1 0; min-width: 0; }
+/* a fixed share each: the page is painted while the list is still arriving, and stretching the first cans made the whole row jump */
+.cat-team li { flex: 0 0 calc(100% / var(--n)); min-width: 0; }
 .cat-team img { width: 118%; max-width: none; margin-left: -9%; }
 .cat-team .back { bottom: 21%; z-index: -1; width: max(90%, 860px); }
 .cat-team .back img { filter: brightness(.42); width: 104%; margin-left: -2%; }

@@ -2,8 +2,8 @@ import { expect, test } from '@playwright/test'
 
 test.use({ trace: 'off' }) // hundreds of measurements per page: recording them takes longer than taking them
 
-// the fourteen widths of the brief, and four phones on their side
-const SIZES = [...[320, 360, 375, 390, 412, 430, 768, 820, 1024, 1280, 1366, 1440, 1920, 2560].map(w => [w, w < 768 ? 800 : 900] as const), [667, 375], [740, 360], [844, 390], [932, 430]] as const
+// the fourteen widths of the brief, four phones on their side and a small window
+const SIZES = [...[320, 360, 375, 390, 412, 430, 768, 820, 1024, 1280, 1366, 1440, 1920, 2560].map(w => [w, w < 768 ? 800 : 900] as const), [667, 375], [740, 360], [844, 390], [932, 430], [900, 700]] as const
 const PAGES = ['/', '/bebidas', '/bebidas/mango-loco', '/bebidas/ultra-white', '/deportes', '/deportes/automovilismo', '/atletas', '/atletas/lando-norris', '/eventos', '/noticias', '/noticias/medina-cuarto-titulo', '/monster-world', '/faq', '/contacto', '/legal', '/creditos', '/en/drinks/pipeline-punch', '/no-existe']
 
 const PICTURES = /\.(mp4|avif|webp|jpe?g|png)\b|_next\/image/
@@ -25,14 +25,19 @@ const cut = () => {
   return [...new Set(out)].slice(0, 6)
 }
 for (const u of PAGES)
-  test(`nothing is cut at 18 sizes: ${u}`, async ({ browser }) => {
+  test(`nothing is cut at 19 sizes: ${u}`, async ({ browser }) => {
     test.setTimeout(60_000)
     // still pages, because a slide passing by is not a cut word, and no pictures, because only the words are measured
     const page = await browser.newPage({ reducedMotion: 'reduce' }), bad: string[] = []
     await page.route(PICTURES, r => r.abort()); await page.goto(u)
+    // Chrome applies media queries on the next frame, late on a busy computer: this mark changes together with the page's own
+    await page.addStyleTag({ content: SIZES.map(([w, h]) => `@media (width: ${w}px) and (height: ${h}px) { :root { --size: ${w}x${h} } }`).join('') })
     for (const [width, height] of SIZES) {
-      await page.setViewportSize({ width, height }); await page.waitForTimeout(160)
-      for (const b of await page.evaluate(cut)) bad.push(`${width}x${height}: ${b}`)
+      await page.setViewportSize({ width, height })
+      await page.waitForFunction(s => getComputedStyle(document.documentElement).getPropertyValue('--size').trim() === s, `${width}x${height}`); await page.waitForTimeout(100)
+      let now = await page.evaluate(cut) // a resize settles over a few frames: cut means still cut after three seconds
+      for (let i = 0; now.length && i < 15; i++) { await page.waitForTimeout(200); now = await page.evaluate(cut) }
+      for (const b of now) bad.push(`${width}x${height}: ${b}`)
     }
     expect(bad).toEqual([]); await page.close()
   })

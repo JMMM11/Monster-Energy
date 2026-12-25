@@ -28,7 +28,7 @@ export default async function Profile({ params }: PageProps<'/[lang]/atletas/[sl
   return (
     <main id="main">
       <header className="ap" data-tone={tone}>
-        <div className="ap-pic">{main ? <Image src={main.src} alt={main.alt[lang]} fill sizes="(max-width: 860px) 100vw, 60vw" quality={75} preload style={{ objectPosition: main.focus }} /> : <Slot>{a.slot?.[lang]}</Slot>}</div>
+        <div className="ap-pic">{main ? <Image src={main.src} alt={main.alt[lang]} fill sizes="(max-width: 860px) 100vw, 60vw" quality={75} preload fetchPriority="high" style={{ objectPosition: main.focus }} /> : <Slot>{a.slot?.[lang]}</Slot>}</div>
         <div className="ap-txt">
           <p className="ap-first">{a.name}</p>
           <p className="ap-line">{a.line[lang]}</p>

@@ -34,7 +34,7 @@ function Posters({ lang, items }: { lang: Lang; items: Poster[] }) {
               <span className="po-top"><b>{p.role}</b><span>{p.country}</span></span>
               <span className="po-pic">
                 {p.pic
-                  ? <><Image className="ink" src={p.pic.src} alt="" fill sizes={`(max-width: 860px) 92vw, ${Math.round(p.w * 8.4)}vw`} quality={75} loading={i < 2 ? 'eager' : 'lazy'} style={{ objectPosition: p.pic.focus }} /><Image className="full" src={p.pic.src} alt="" fill sizes={`(max-width: 860px) 92vw, ${Math.round(p.w * 8.4)}vw`} quality={75} style={{ objectPosition: p.pic.focus }} /></>
+                  ? <><Image className="ink" src={p.pic.src} alt="" fill sizes={`(max-width: 860px) 92vw, ${Math.round(p.w * 8.4)}vw`} quality={75} loading={i < 2 ? 'eager' : 'lazy'} fetchPriority={i ? undefined : 'high'} style={{ objectPosition: p.pic.focus }} /><Image className="full" src={p.pic.src} alt="" fill sizes={`(max-width: 860px) 92vw, ${Math.round(p.w * 8.4)}vw`} quality={75} style={{ objectPosition: p.pic.focus }} /></>
                   : <Slot>{p.slot}</Slot>}
               </span>
               <h2><span className="vh">{p.name}</span>{p.short.split(/(?<=-)/).map(s => <Rush key={s} hidden text={s} em={4.4} />)}</h2>

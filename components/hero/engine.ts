@@ -140,6 +140,7 @@ export function mountHero(root: HTMLElement): HeroApi {
     raf = requestAnimationFrame(frame)
   }
 
+  let soon = false
   function start(i: number, d: 1 | -1) {
     if (i === cur || dead) return
     if (reduced.matches) {
@@ -148,7 +149,12 @@ export function mountHero(root: HTMLElement): HeroApi {
       return
     }
     // Before the dissolve is past its middle the old slide still shows: remember the last request and serve it then.
-    if (sw && smooth(((performance.now() - sw.t0) / 1000 - F0) / (F1 - F0)) < 0.6) { next = { i, d }; return }
+    if (soon || (sw && smooth(((performance.now() - sw.t0) / 1000 - F0) / (F1 - F0)) < 0.6)) { next = { i, d }; return }
+    // Making the copies takes longer than a press may wait for an answer: paint the pressed button, then make them.
+    soon = true
+    requestAnimationFrame(() => setTimeout(() => { soon = false; if (!dead) launch(i, d) }))
+  }
+  function launch(i: number, d: 1 | -1) {
     const carry = sw?.ix ?? 0
     finish()
     const from = slides[cur]!, to = slides[i]!, small = root.clientWidth <= 820
@@ -157,7 +163,8 @@ export function mountHero(root: HTMLElement): HeroApi {
     from.el.style.zIndex = '1'; to.el.style.zIndex = '2'; to.el.style.opacity = '.001'
     to.el.classList.add('is-on')
     playClip(to)
-    sw = { t0: performance.now(), d, from, to, carry, ix: 0, flipped: false, gone: false, layers: [...ghostsOf(from, small), ...ghostsOf(to, small)] }
+    const layers = [...ghostsOf(from, small), ...ghostsOf(to, small)]
+    sw = { t0: performance.now(), d, from, to, carry, ix: 0, flipped: false, gone: false, layers }
     raf = requestAnimationFrame(frame)
   }
 

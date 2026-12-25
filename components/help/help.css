@@ -83,6 +83,7 @@
   .ct-list { min-height: 0; }
   .ct-list summary { width: 100%; min-height: 46px; display: flex; align-items: center; }
   .ct-list details[open] summary { translate: none; }
+  .ct-list details[open] > div > p { max-width: 32ch; }
   .ct-list details > div { position: static; gap: 22px; margin: 6px 0 18px; padding: 24px 20px 28px 34px; clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%); }
   .lg-in section { row-gap: 8px; }
   .cr-rest { row-gap: 12px; }

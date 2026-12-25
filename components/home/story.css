@@ -30,12 +30,18 @@
   .js .story li .wrap > div { max-width: 38ch; padding: 24px 26px; background: rgb(5 6 4 / .84); clip-path: polygon(18px 0, 100% 0, calc(100% - 18px) 100%, 0 100%); opacity: 0; transition: opacity 200ms ease; }
   .js .story li[data-on] .wrap > div { opacity: 1; transition: opacity 420ms ease 200ms; }
 }
+/* upright: the words take the height they need, the can gets the rest and melts into the black where the figure starts */
 @media (max-width: 700px) and (prefers-reduced-motion: no-preference), (orientation: portrait) and (prefers-reduced-motion: no-preference) {
   .js .story { height: 380svh; }
-  .js .story li { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 20px; }
-  .js .story li > b, .js .story li:nth-child(n) > b { position: relative; z-index: 3; inset: auto; margin-inline: var(--gutter); translate: none; font-size: 25vw; line-height: .8; padding-bottom: .2em; text-align: left; }
+  .js .story-pin { display: grid; grid-template: minmax(0, 1fr) auto / 100%; }
+  .js .story canvas { grid-row: 1 / 2; height: calc(100% + 14vw); mask: linear-gradient(#000 calc(100% - 14vw), transparent); }
+  .js .story .story-photo { grid-row: 1 / 2; top: 54%; height: 86%; translate: -50% -50%; }
+  .js .story h2::before { content: ""; position: absolute; z-index: -1; inset: calc(-14px - var(--header)) calc(50% - 50vw) -9vw; background: linear-gradient(var(--black-primary) 66%, transparent); }
+  .js .story ol { grid-row: 2; display: grid; }
+  .js .story li { position: relative; grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 20px; }
+  .js .story li > b, .js .story li:nth-child(n) > b { position: relative; z-index: 4; inset: auto; margin-inline: var(--gutter); translate: none; font-size: 25vw; line-height: .8; padding-bottom: .2em; text-align: left; }
   .js .story li .wrap { position: relative; inset: auto; }
+  .js .story li .wrap::before { content: ""; position: absolute; z-index: -1; inset: -41vw calc(50% - 50vw) -20px; background: linear-gradient(transparent, var(--black-primary) 18vw); opacity: 0; transition: opacity 200ms ease; }
+  .js .story li[data-on] .wrap::before { opacity: 1; transition: opacity 420ms ease 200ms; }
   .js .story li .wrap > div { max-width: none; width: 100%; padding: 18px 22px; }
-  .js .story canvas { height: 74%; }
-  .js .story .story-photo { top: 42%; height: 52svh; translate: -50% -50%; }
 }

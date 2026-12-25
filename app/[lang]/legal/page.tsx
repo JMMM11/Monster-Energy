@@ -20,7 +20,7 @@ export default async function Legal({ params }: PageProps<'/[lang]/legal'>) {
   const t = tx(lang), out = (to: string, label: string) => <a className="link" href={to} target="_blank" rel="noreferrer">{label}</a>
   return (
     <main id="main" className="lg">
-      <h1><Rush text={t('La letra', 'The small')} em={4.6} /><Rush text={t('pequeña', 'print')} em={4.6} /></h1>
+      <h1><Rush text={t('La letra', 'The small')} em={4.6} /><span className="outline"><Rush text={t('pequeña', 'print')} em={4.6} /></span></h1>
       <div className="paper lg-sheet">
         <div className="wrap lg-in">
           <p className="lg-first">{t('Esta web es un proyecto conceptual independiente, hecho sin relación con Monster Energy Company.', 'This website is an independent concept project, made with no connection to Monster Energy Company.')}</p>

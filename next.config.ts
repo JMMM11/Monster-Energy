@@ -21,6 +21,9 @@ const config: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
   images: { formats: ['image/avif', 'image/webp'], qualities: [60, 75, 85], minimumCacheTTL: 2678400 },
+  // Next guesses the route of a new link from the ones it has seen. After /en it takes /faq for the home page in a language called "faq", because the
+  // rewrites below are unknown to the browser, and the preload answers 404.
+  experimental: { optimisticRouting: false },
   async rewrites() {
     return {
       beforeFiles: [],

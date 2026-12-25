@@ -68,7 +68,7 @@
 .sp-names li { color: var(--text-secondary); }
 .sp-names a { position: relative; display: inline-block; color: var(--monster-green); text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .09em; text-decoration-color: transparent; transition: text-decoration-color var(--duration-fast) ease; }
 .sp-names a::after { content: ""; position: absolute; inset: -8px 0; }
-@media (max-width: 860px) and (orientation: portrait), (max-width: 700px) { .sp-names ul { row-gap: 12px; } }
+@media (max-width: 860px) and (orientation: portrait), (max-width: 700px) { .sp-names ul { row-gap: 16px; } }
 @media (hover: hover) and (pointer: fine) { .sp-names a:hover { text-decoration-color: currentColor; } }
 .sp-names p { max-width: 52ch; margin-top: 26px; color: var(--text-secondary); }
 

@@ -35,7 +35,7 @@ export default async function SportPage({ params }: PageProps<'/[lang]/deportes/
   return (
     <main id="main">
       <header className="sp-hero" data-at={TOP.has(slug) ? 'top' : undefined}>
-        <div className="sp-shot"><Image src={main.src} alt={main.alt[lang]} fill sizes="100vw" quality={75} preload style={{ objectPosition: main.focus }} />{clip && <Loop lang={lang} src={clip} />}</div>
+        <div className="sp-shot"><Image src={main.src} alt={main.alt[lang]} fill sizes="100vw" quality={75} preload fetchPriority="high" style={{ objectPosition: main.focus }} />{clip && <Loop lang={lang} src={clip} />}</div>
         <h1><Rush text={s.name[lang]} em={6.4} /></h1>
         <p className="sp-line">{s.line[lang]}</p>
       </header>

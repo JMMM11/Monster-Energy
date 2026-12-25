@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { fitted, runs, rush } from '@/lib/type'
+import { advance, fitted, runs, rush } from '@/lib/type'
 
 type IconName = 'search' | 'chev' | 'x' | 'plus' | 'minus' | 'pause' | 'play' | 'menu'
 /** Icons are boxes and borders in CSS (globals.css). */
@@ -13,7 +13,8 @@ export function Rush({ text, from = 62, to = 125, curve, em: len, max, hidden }:
     <span className="rush" style={{ '--em': +em.toFixed(3), '--track': track.toFixed(4) + 'em', '--max': max } as CSSProperties}>
       {!hidden && <span className="vh">{text} </span>}
       <span aria-hidden="true">
-        {runs(letters).map(r => <b key={r.wdth} style={{ fontStretch: r.wdth + '%' }}>{r.text}</b>)}
+        {/* every run keeps its final width while the font is on its way, so nothing moves when it lands */}
+        {runs(letters).map(r => <b key={r.wdth} style={{ fontStretch: r.wdth + '%', width: [...r.text].reduce((s, c) => s + advance(c, r.wdth) + track, 0).toFixed(3) + 'em' }}>{r.text}</b>)}
       </span>
     </span>
   )

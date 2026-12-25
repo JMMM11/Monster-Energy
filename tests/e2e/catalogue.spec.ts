@@ -5,6 +5,7 @@ test('a filter goes to the address, survives a product visit and can be shared',
   await expect(page.locator('.cat-wall > li')).toHaveCount(19)
   await page.locator('.cat-bar').getByText('Monster Ultra').click()
   await expect(page).toHaveURL(/familia=ultra/)
+  await expect(page.locator('.cat-count b')).not.toHaveText('19') // the count changes with the cards, a moment after the address
   const n = Number(await page.locator('.cat-count b').textContent()); expect(n).toBeLessThan(19)
   await expect(page.locator('.cat-wall > li')).toHaveCount(n)
   await page.locator('.cat-wall').getByRole('link', { name: 'Ultra Red' }).click(); await expect(page).toHaveURL(/bebidas\/ultra-red/)

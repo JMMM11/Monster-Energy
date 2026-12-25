@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
+import type { CSSProperties } from 'react'
 import { Catalogue } from '@/components/product/Catalogue'
 import { Rush } from '@/components/ui/atoms'
 import { PRODUCTS } from '@/content/products'
@@ -21,7 +22,7 @@ export default async function Drinks({ params }: PageProps<'/[lang]/bebidas'>) {
   const { lang } = await params
   if (!isLang(lang)) notFound()
   const t = tx(lang)
-  const row = (slugs: string[], name: string) => <ul className={name}>{slugs.map(s => <li key={s}><Image src={`/media/cans/${s}.webp`} alt="" width={260} height={640} sizes="(max-width: 860px) 110px, 12vw" loading="eager" /></li>)}</ul>
+  const row = (slugs: string[], name: string) => <ul className={name} style={{ '--n': slugs.length } as CSSProperties}>{slugs.map(s => <li key={s}><Image src={`/media/cans/${s}.webp`} alt="" width={260} height={640} sizes="(max-width: 860px) 110px, 12vw" loading="eager" /></li>)}</ul>
   return (
     <main id="main">
       <div className="cat-top">

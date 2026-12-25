@@ -127,16 +127,15 @@ html:has(dialog[open]) { overflow: hidden; }
 
 .wrap { width: min(100% - 2 * var(--gutter), var(--measure)); margin-inline: auto; }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
-@media (max-width: 1023px) { .grid { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+/* eight columns start where the components restack; earlier, "8 / -1" would be a single column */
+@media (max-width: 860px) and (orientation: portrait), (max-width: 700px) { .grid { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
 @media (max-width: 639px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* Archivo cuts used across the site */
 .wide { font-family: var(--display); font-weight: 900; font-stretch: 112%; text-transform: uppercase; letter-spacing: -.01em; line-height: .88; }
-.cond { font-family: var(--display); font-weight: 800; font-stretch: 66%; letter-spacing: 0; line-height: 1; }
 .lead { font-size: clamp(1.12rem, 1.45vw, 1.5rem); line-height: 1.45; max-width: 46ch; text-wrap: pretty; }
-.prose { max-width: 64ch; }
-.prose > * + * { margin-top: 1.1em; }
-.outline { color: transparent; -webkit-text-stroke: 1px var(--border-strong); }
+/* drawn with its edge only: the fill hides the inner half of the stroke, and with it the joints of the letter's pieces */
+.outline { display: block; color: var(--black-primary); -webkit-text-stroke: 5px var(--text-primary); paint-order: stroke fill; }
 .missing { color: var(--text-muted); font-size: var(--fs-small); }
 /* a picture nobody has supplied yet: the box says what belongs in it */
 .slot { display: grid; place-items: center; padding: 24px; background: repeating-linear-gradient(-80deg, var(--surface-secondary) 0 26px, var(--surface-primary) 26px 52px); color: var(--text-secondary); text-align: center; }
@@ -145,6 +144,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .status[data-s="soon"] { background: var(--monster-green); color: #0b0d08; }
 .status[data-s="live"] { background: #ff4a2e; color: #0b0d08; }
 .status[data-s="cancelled"] { text-decoration: line-through; }
+.status[data-s="rescheduled"] { background: var(--text-primary); color: #0b0d08; }
 
 /* Far from the screen, the browser skips layout and paint. Only where the height is known or nothing below can be the way back:
    a wrong guess above a link would return the reader to the wrong place. The clip margin leaves room for what sticks out. */
@@ -161,7 +161,7 @@ html:has(dialog[open]) { overflow: hidden; }
 /* Headline that fills its box: --em is the width of the line in em, computed from the font (lib/type.ts) */
 .rush { display: block; container-type: inline-size; font-family: var(--display); font-weight: 900; text-transform: uppercase; white-space: nowrap; }
 .rush > span:not(.vh) { display: block; font-size: min(100cqi / var(--em), var(--max, 60rem)); line-height: .74; letter-spacing: var(--track); word-spacing: .08em; font-kerning: none; padding-block: .02em; }
-.rush b { font-weight: inherit; }
+.rush b { display: inline-block; font-weight: inherit; }
 
 /* Links inside text */
 .link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color var(--duration-fast) ease; }
@@ -226,7 +226,7 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 
 /* printed paper: used by every section that carries a calendar or small print */
-.paper { position: relative; z-index: 4; background: var(--paper) url(/media/tex/paper.webp); color: var(--paper-ink); }
+.paper { position: relative; z-index: 4; background: linear-gradient(var(--paper), transparent 100px) no-repeat, var(--paper) url(/media/tex/paper.webp); color: var(--paper-ink); }
 .paper::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 92px; background: url(/media/tex/tear.webp) 50% 100% / max(1700px, 100%) 100% no-repeat; pointer-events: none; }
 .paper :focus-visible { outline-color: var(--paper-ink); }
 
@@ -245,3 +245,7 @@ html:has(dialog[open]) { overflow: hidden; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 @media print { header.bar, footer, dialog { display: none; } }
+
+/* the word that follows the mouse over what can be dragged */
+.drag-tip { position: absolute; z-index: 60; left: 18px; top: 20px; padding: 8px 14px 9px; background: var(--product-highlight, var(--monster-green)); color: #0b0d08; font: 800 1.12rem/1 var(--display); font-stretch: 78%; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); pointer-events: none; opacity: 0; transition: opacity 160ms ease; }
+.drag-tip[data-on] { opacity: 1; }

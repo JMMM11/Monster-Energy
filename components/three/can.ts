@@ -81,8 +81,8 @@ export async function mountCan(canvas: HTMLCanvasElement, opt: { label: string; 
   }
   const wake = () => { if (!raf && seen && !dead && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame) } }
   const io = new IntersectionObserver(([e]) => { seen = e!.isIntersecting; if (seen) wake(); else { cancelAnimationFrame(raf); raf = 0 } }), ro = new ResizeObserver(() => { size(); wake() })
-  size(); io.observe(canvas); ro.observe(canvas); document.addEventListener('visibilitychange', wake)
-  renderer.compile(scene, camera)
+  size(); await renderer.compileAsync(scene, camera) // the shaders build in the background: arriving at the can does not stall
+  io.observe(canvas); ro.observe(canvas); document.addEventListener('visibilitychange', wake)
 
   return {
     pose(p) { goal = { ...p }; wake() },

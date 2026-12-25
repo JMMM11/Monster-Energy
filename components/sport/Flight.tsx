@@ -24,7 +24,7 @@ export function Flight({ title, src, alt, caption, children }: { title: ReactNod
     <header ref={root} className="flight">
       <div className="fl-title">{title}</div>
       <figure>
-        <div className="fl-move"><Image src={src} alt={alt} width={1920} height={1280} sizes="(max-width: 860px) 150vw, 100vw" quality={75} preload /></div>
+        <div className="fl-move"><Image src={src} alt={alt} width={1920} height={1280} sizes="(max-width: 860px) 150vw, 100vw" quality={75} preload fetchPriority="high" /></div>
         <figcaption>{caption}</figcaption>
       </figure>
       {children}

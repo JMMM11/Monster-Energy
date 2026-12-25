@@ -147,3 +147,9 @@
   .alu-can { width: 48vw; margin: 0 auto 0 8vw; }
   .alu-can p { font-size: 9vw; left: calc(100% + 1vw); }
 }
+/* a tablet is wider for its height than a phone: the same stickers a third smaller, or they would cover the name */
+@media (min-width: 600px) and (max-width: 860px) and (orientation: portrait) {
+  .stk { scale: .68; transform-origin: 0 0; }
+  .stk[data-up] { scale: .73; }
+  .stk:hover:not([data-up]) { scale: .7; }
+}

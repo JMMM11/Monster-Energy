@@ -17,7 +17,7 @@
 .ticket h2 { margin: 14px 0 12px; letter-spacing: 0; }
 .tk-do { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin: 20px 0 0 6px; }
 .tk-stub { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding: 26px 20px 26px 38px; }
-.tk-stub .status { background: #0b0d08; color: var(--monster-green); }
+.tk-stub .status[data-s="soon"] { background: #0b0d08; color: var(--monster-green); }
 .ticket .clock { display: grid; grid-template-columns: repeat(2, max-content); gap: 10px clamp(18px, 2.6vw, 48px); margin-top: 16px; }
 .ticket .clock b { font-size: clamp(2.3rem, 4.4vw, 5.4rem); }
 
@@ -89,7 +89,7 @@
   .tk-pic { height: 46vw; clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%); }
   .tk-main { padding: 8px 20px 28px; }
   .tk-stub { box-sizing: border-box; height: 208px; padding: 24px 20px; }
-  .ticket .clock { grid-template-columns: repeat(4, max-content); column-gap: 4vw; }
+  .ticket .clock { grid-template-columns: repeat(4, minmax(max-content, 1fr)); justify-self: stretch; align-self: stretch; column-gap: 8px; }
   .ev-bar { flex-direction: column; align-items: stretch; gap: 10px; }
   .ev-bar > label { justify-content: space-between; }
   .ev-bar select { flex: 0 1 62%; }

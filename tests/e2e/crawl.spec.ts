@@ -50,7 +50,8 @@ for (const u of ['/', '/bebidas', '/bebidas/original-green', '/bebidas/ultra-whi
     // "preloaded using link preload": Next fetches the stylesheet of the pages it links to, and Chrome remarks on it when nobody goes there
     page.on('console', m => { if (m.type() === 'error' || (m.type() === 'warning' && !/GPU stall|WebGL|preloaded using link preload/.test(m.text()))) log.push(m.text()) })
     page.on('pageerror', e => log.push(String(e))); page.on('response', r => { if (r.status() >= 400) log.push(`${r.status()} ${r.url()}`) })
-    await page.goto(u)
+    // idle first and a pause at the foot, as somebody who reads: Next learns routes from the first links and may then ask for the last ones wrong
+    await page.goto(u, { waitUntil: 'networkidle' })
     await page.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight) { scrollTo({ top: y, behavior: 'instant' }); await new Promise(r => setTimeout(r, 130)) } })
-    await page.waitForTimeout(500); expect(log).toEqual([])
+    await page.waitForTimeout(2000); expect(log).toEqual([])
   })

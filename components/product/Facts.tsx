@@ -1,4 +1,5 @@
-import { caffeine, sugars, type Facts as Row, type Product } from '@/content/products'
+import { Rush } from '@/components/ui/atoms'
+import { FAMILIES, caffeine, sugars, type Facts as Row, type Product } from '@/content/products'
 import { num, tx, type Lang } from '@/lib/i18n'
 
 const ROWS = [
@@ -13,6 +14,7 @@ export function Facts({ lang, p }: { lang: Lang; p: Product }) {
   const big = (n: number, unit: string, what: string, f: Row) => <p className="pf-n"><b>{num(n, lang)}<small> {unit}</small></b><span>{what} {f.per[lang]}, {place(f)}</span></p>
   return (
     <section id="ficha" className="pf" aria-labelledby="pf-h">
+      <div className="pf-word outline" data-bleed="" aria-hidden="true"><Rush hidden text={FAMILIES[p.family].es.replace('Monster', '').trim().split(' ')[0]!} /></div>
       <div className="wrap grid">
         <div className="pf-big">
           <h2 id="pf-h">{t('Lo que lleva', 'What is in it')}</h2>

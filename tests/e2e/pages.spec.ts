@@ -43,6 +43,7 @@ test('loading more news puts the focus on the first one that arrives', async ({ 
 test('stickers come off when dragged and open their link when clicked', async ({ page }) => {
   await page.goto('/monster-world'); await page.waitForTimeout(700)
   const can = page.locator('.stk:has(.s-can)'), b = (await can.boundingBox())!
+  await can.hover(); await expect(page.locator('.drag-tip')).toHaveAttribute('data-on', '') // the mouse is told it can drag
   await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down(); await page.mouse.move(b.x + b.width / 2 - 170, b.y + b.height / 2 + 200, { steps: 8 }); await page.mouse.up()
   await expect(page).toHaveURL(/monster-world$/); const moved = (await can.boundingBox())!; expect(b.x - moved.x).toBeGreaterThan(120)
   await page.locator('.s-burst').click(); await expect(page).toHaveURL(/\/bebidas$/)

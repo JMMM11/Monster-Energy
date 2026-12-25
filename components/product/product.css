@@ -40,7 +40,10 @@
 @media (hover: hover) and (pointer: fine) { .pd-pager a:hover .pd-thumb { transform: scale(1.1) rotate(-4deg); } .pd-pager a:hover .ico { translate: 4px 0; } .pd-pager a.back:hover .ico { translate: -4px 0; } }
 
 /* facts */
-.pf { padding-block: var(--space-11) var(--space-10); background: var(--black-secondary); }
+.pf { position: relative; overflow: clip; padding-block: var(--space-11) var(--space-10); background: var(--black-secondary); }
+.pf .wrap { position: relative; }
+/* the family's name behind the figures, its foot under the edge */
+.pf-word { position: absolute; left: -1.6vw; bottom: -2.4vw; width: 58vw; color: var(--black-secondary); -webkit-text-stroke: 2px var(--border-strong); }
 .pf-big { grid-column: 1 / span 6; }
 .pf-big h2 { font-size: var(--fs-h3); font-stretch: 78%; }
 .pf-n { margin-top: clamp(26px, 3vw, 44px); }
@@ -57,6 +60,7 @@
 .pf tbody td { font-weight: 600; white-space: nowrap; }
 .pf tbody [data-sub] th { padding-left: 30px; }
 .pf .missing { font-weight: 400; }
+@media (max-width: 1100px) { .pf th, .pf td { padding-right: 7px; } }
 .pf tfoot { font-size: .9rem; }
 .pf h3 { margin: 40px 0 10px; font-size: 1.4rem; font-stretch: 78%; font-weight: 800; }
 .pf-side > p { max-width: 62ch; color: var(--text-secondary); }
@@ -106,6 +110,7 @@
   .pd[data-layout] .pd-copy { position: static; width: auto; padding: 20px var(--gutter) 10px; background: none; clip-path: none; }
   .pd[data-layout] .pd-pager { position: static; display: flex; justify-content: space-between; padding: 12px var(--gutter) 26px; background: none; clip-path: none; }
   .pd-pager a > span:nth-child(2) { width: auto; max-width: 9ch; }
+  .pf-word { display: none; }
   .pf-big, .pf-side, .pt-txt, .turn { grid-column: 1 / -1; }
   .pf-n b { font-size: clamp(6rem, 33vw, 15rem); font-stretch: 78%; }
   .pf th, .pf td { padding-right: 10px; }
